@@ -17,8 +17,12 @@ export default async function handler(request, response) {
   const product = storeProduct(request.body?.productId || '');
   if (!product) return response.status(422).json({ error: 'Selecione um produto disponível antes de pagar.' });
   const shippingService = shippingServiceFrom(request.body?.shippingService);
+  const aquaFedexOnly = product.id.startsWith('aquablast-');
+  if ((aquaFedexOnly && shippingService !== 'fedex') || (!aquaFedexOnly && shippingService === 'fedex')) {
+    return response.status(422).json({ error: aquaFedexOnly ? 'Esta oferta utiliza exclusivamente FedEx grátis.' : 'FedEx não está disponível para esta oferta.' });
+  }
   const shipping = shippingAmount(product, quantity, shippingService);
-  const carrier = shippingService === 'sedex' ? 'SEDEX' : 'Correios - Entrega Padrão';
+  const carrier = shippingService === 'sedex' ? 'SEDEX' : shippingService === 'fedex' ? 'FedEx' : 'Correios - Entrega Padrão';
   const email = String(formData.payer?.email || '').trim();
   if (!formData.payment_method_id || !/^\S+@\S+\.\S+$/.test(email)) return response.status(422).json({ error: 'Dados de pagamento incompletos.' });
   if (formData.payment_method_id === 'pix' || formData.payment_method_id === 'account_money' || formData.payment_type_id !== 'credit_card' || !formData.token) {

@@ -1,7 +1,7 @@
 import { orderTotals } from './washer-catalog.js?v=soarfly-4';
-import { STORE_PRODUCTS } from './product-catalog.js?v=agua-10x-1';
+import { STORE_PRODUCTS } from './product-catalog.js?v=agua-cakto-fedex-1';
 import { bindOfferLinks, currentOffer, legacyCartKey, offerForProduct, offerUrl, savedCartOffer } from './offer-context.js?v=3';
-import { SHIPPING_OPTIONS } from './shipping-rules.js?v=1';
+import { SHIPPING_OPTIONS } from './shipping-rules.js?v=agua-cakto-fedex-1';
 
 const responsiveCss = document.createElement('link');
 responsiveCss.rel = 'stylesheet';
@@ -28,7 +28,9 @@ export const Storefront = (() => {
   const kitById = id => kits.find(kit => kit.id === id && kit.available);
   const unitPrice = id => kitById(id)?.price ?? 0;
   const kitQuantityFor = cart => Math.min(10, Math.max(1, Number.parseInt(cart?.kitQuantity, 10) || 1));
-  const shippingServiceFor = cart => cart?.shippingService === 'sedex' ? 'sedex' : 'standard';
+  const shippingServiceFor = cart => cart?.id?.startsWith?.('aquablast-')
+    ? 'fedex'
+    : cart?.shippingService === 'sedex' ? 'sedex' : 'standard';
   const extrasFor = cart => SHIPPING_OPTIONS[shippingServiceFor(cart)].price;
   const totalsFor = cart => {
     const product = kitById(cart?.id);
@@ -118,8 +120,10 @@ export const Storefront = (() => {
     }
     const kit = kitById(cart.id);
     putCart(cart);
+    const shippingService = shippingServiceFor(cart);
     const totalUnits = kit.units * cart.kitQuantity;
-    const { subtotal, pixTotal, pixDiscount } = totalsFor({ ...cart, shippingService: 'standard' });
+    const { subtotal, pixTotal, pixDiscount } = totalsFor({ ...cart, shippingService });
+    set('#shippingLabel', shippingService === 'fedex' ? 'FedEx' : 'Entrega padrão');
     set('#cartCount', String(totalUnits));
     const checkoutLink = document.querySelector('#checkoutLink');
     checkoutLink?.setAttribute('href', PAYMENT_URL);
@@ -135,7 +139,9 @@ export const Storefront = (() => {
     set('#cartPixDiscountValue', '−' + brl(pixDiscount));
     document.querySelector('#cartPixDiscount')?.classList.toggle('hidden', !kit.caktoPixAvailable);
     document.querySelector('#cartPixOffer')?.classList.toggle('hidden', !kit.caktoPixAvailable);
-    set('#chargedNote', 'Previsão de 5 a 7 dias corridos após a confirmação do pagamento. SEDEX disponível no checkout.');
+    set('#chargedNote', shippingService === 'fedex'
+      ? 'FedEx grátis · previsão de 8 a 12 dias corridos após a confirmação do pagamento.'
+      : 'Previsão de 5 a 7 dias corridos após a confirmação do pagamento. SEDEX disponível no checkout.');
     root.querySelector('[data-remove]')?.addEventListener('click', () => {
       clearCart();
       location.reload();

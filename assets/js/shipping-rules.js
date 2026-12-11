@@ -1,6 +1,7 @@
 export const SHIPPING_OPTIONS = Object.freeze({
   standard: Object.freeze({ carrier: 'Correios', price: 0, minDays: 5, maxDays: 7, dayType: 'calendar' }),
-  sedex: Object.freeze({ carrier: 'SEDEX', price: 12.36, minDays: 2, maxDays: 3, dayType: 'business' })
+  sedex: Object.freeze({ carrier: 'SEDEX', price: 12.36, minDays: 2, maxDays: 3, dayType: 'business' }),
+  fedex: Object.freeze({ carrier: 'FedEx', price: 0, minDays: 8, maxDays: 12, dayType: 'calendar' })
 });
 
 const brasiliaDate = new Intl.DateTimeFormat('en-CA', {

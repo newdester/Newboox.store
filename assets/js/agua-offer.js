@@ -1,5 +1,5 @@
-import { Storefront } from './storefront.js?v=agua-10x-1';
-import { AQUABLAST_KIT, AQUABLAST_VARIANTS } from './product-catalog.js?v=agua-10x-1';
+import { Storefront } from './storefront.js?v=agua-cakto-fedex-1';
+import { AQUABLAST_KIT, AQUABLAST_VARIANTS } from './product-catalog.js?v=agua-cakto-fedex-1';
 import { setupGallery } from './product-page.js?v=4';
 
 const gallery = setupGallery();

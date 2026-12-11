@@ -43,6 +43,10 @@ export default async function handler(request, response) {
   const units = Number(product.units || 1) * quantity;
   if (!Number.isInteger(units) || units < 1 || units > 20) return response.status(422).json({ error: 'A quantidade selecionada não é válida.' });
   const shippingService = shippingServiceFrom(body.shippingService);
+  const aquaFedexOnly = product.id.startsWith('aquablast-');
+  if ((aquaFedexOnly && shippingService !== 'fedex') || (!aquaFedexOnly && shippingService === 'fedex')) {
+    return response.status(422).json({ error: aquaFedexOnly ? 'Esta oferta utiliza exclusivamente FedEx grátis.' : 'FedEx não está disponível para esta oferta.' });
+  }
   const shipping = shippingAmount(product, quantity, shippingService);
   if (shippingService === 'sedex' && shipping > 0) {
     return response.status(422).json({ error: 'O Pix da Cakto está disponível com a entrega padrão grátis. Para usar o SEDEX, escolha cartão de crédito.' });
@@ -83,7 +87,7 @@ export default async function handler(request, response) {
       docNumber: tax,
       ip: clientIp(request)
     },
-    items: [{ offerId, quantity: units, offerType: 'main' }],
+    items: [{ offerId, quantity, offerType: 'main' }],
     address: {
       country: 'BR',
       state,
@@ -94,7 +98,13 @@ export default async function handler(request, response) {
       number,
       ...(complement ? { complement } : {})
     },
-    ...(Object.keys(publicMeta(body.attribution)).length ? { metadata: publicMeta(body.attribution) } : {})
+    metadata: {
+      ...publicMeta(body.attribution),
+      product_id: product.id,
+      quantity: units,
+      kit_quantity: quantity,
+      ...(product.color ? { color: product.color } : {})
+    }
   };
 
   try {

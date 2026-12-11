@@ -1,5 +1,5 @@
-import { Storefront } from './storefront.js?v=agua-10x-1';
-import { SHIPPING_OPTIONS, standardDeliveryRange } from './shipping-rules.js?v=1';
+import { Storefront } from './storefront.js?v=agua-cakto-fedex-1';
+import { SHIPPING_OPTIONS, standardDeliveryRange } from './shipping-rules.js?v=agua-cakto-fedex-1';
 import { formatPostalCode, lookupPostalCode, postalDigits, readDeliveryPreference, saveDeliveryPreference } from './shipping-location.js?v=1';
 
 const PAYMENT_TRACKING_KEY = `${Storefront.PAYMENT}:tracking`;
@@ -110,12 +110,28 @@ const cardDeclines = {
     const payingPix = activeMethod === 'pix';
     const shipping = Storefront.extrasFor(order);
     const totalUnits = selectedProduct.units * quantity;
-    const isSedex = Storefront.shippingServiceFor(order) === 'sedex';
+    const shippingService = Storefront.shippingServiceFor(order);
+    const isSedex = shippingService === 'sedex';
+    const isFedex = shippingService === 'fedex';
     const [start, end] = standardDeliveryRange();
     const deliveryWindow = `Entre ${start} e ${end}`;
-    const { minDays, maxDays } = SHIPPING_OPTIONS.sedex;
-    const deliveryText = isSedex ? `SEDEX · ${minDays} a ${maxDays} dias úteis` : `Entrega padrão grátis · ${deliveryWindow}`;
-    $('standardDeliveryWindow').textContent = deliveryWindow;
+    const { minDays: sedexMinDays, maxDays: sedexMaxDays } = SHIPPING_OPTIONS.sedex;
+    const { minDays: fedexMinDays, maxDays: fedexMaxDays } = SHIPPING_OPTIONS.fedex;
+    const deliveryText = isFedex
+      ? `FedEx grátis · ${fedexMinDays} a ${fedexMaxDays} dias corridos`
+      : isSedex ? `SEDEX · ${sedexMinDays} a ${sedexMaxDays} dias úteis` : `Entrega padrão grátis · ${deliveryWindow}`;
+    $('standardDeliveryWindow').textContent = isFedex ? `${fedexMinDays} a ${fedexMaxDays} dias corridos` : deliveryWindow;
+    const freeChoice = document.querySelector('input[name="shippingService"][value="fedex"], input[name="shippingService"][value="standard"]')?.closest('.delivery-choice');
+    const sedexChoice = document.querySelector('input[name="shippingService"][value="sedex"]')?.closest('.delivery-choice');
+    if (freeChoice) {
+      freeChoice.querySelector('b').textContent = isFedex ? 'FedEx · frete grátis' : 'Entrega padrão grátis';
+      freeChoice.querySelector('small').textContent = isFedex ? `${fedexMinDays} a ${fedexMaxDays} dias corridos` : deliveryWindow;
+      freeChoice.querySelector('strong').textContent = 'GRÁTIS';
+    }
+    if (sedexChoice) {
+      sedexChoice.hidden = isFedex;
+      sedexChoice.classList.toggle('hidden', isFedex);
+    }
     const destination = [$('city').value.trim(), $('district').value.trim()].filter(Boolean).join(', ');
     $('deliveryDestination').textContent = destination ? `Entrega para ${destination}` : '';
     const checkoutPriceLabel = selectedProduct.units > 1
@@ -142,7 +158,7 @@ const cardDeclines = {
     $('checkoutItem').replaceChildren(line);
     $('productSubtotal').textContent = brl(subtotal);
     $('checkoutShipping').textContent = showShipping ? (shipping ? brl(shipping) : 'GRÁTIS') : 'Após o CEP';
-    $('shippingLabel').textContent = showShipping ? (isSedex ? 'SEDEX' : 'Entrega padrão') : 'Frete';
+    $('shippingLabel').textContent = showShipping ? (isFedex ? 'FedEx' : isSedex ? 'SEDEX' : 'Entrega padrão') : 'Frete';
     const expressPrice = $('expressShippingPrice');
     expressPrice.classList.toggle('hidden', !isSedex);
     expressPrice.textContent = isSedex ? brl(shipping) : '';
@@ -156,6 +172,8 @@ const cardDeclines = {
       node.textContent = brl(node.dataset.paymentTotal === 'pix' ? (caktoPixAmount ?? pixTotal) : total);
     });
     $('footerCurrency').textContent = showShipping ? `${deliveryText} · Pagamento em BRL` : 'Pagamento em BRL';
+    const cardTerms = $('cardTerms');
+    if (cardTerms) cardTerms.textContent = `Até ${selectedProduct.maxInstallments}x sem juros, conforme as opções disponíveis para o cartão.`;
   }
 
   function trackPaymentStart(value) {
@@ -405,6 +423,7 @@ const cardDeclines = {
         button.setAttribute('aria-pressed', String(selected));
       });
       document.querySelectorAll('[data-method-panel]').forEach(panel => panel.classList.toggle('hidden', panel.dataset.methodPanel !== method));
+      $('protectedLabel').textContent = method === 'pix' ? 'Pix seguro pela Cakto' : 'Cartão protegido pelo Mercado Pago';
       renderSummary();
       setStatus('');
       trackPaymentStart(method === 'pix' ? Storefront.totalsFor(cart).pixTotal : Storefront.totalFor(cart));
@@ -419,6 +438,19 @@ const cardDeclines = {
     if (!selectedProduct) throw new Error('Volte ao carrinho e escolha um produto disponível.');
     const cardAvailable = Boolean(config.paymentEnabled && config.publicKey);
     const pixAvailable = Boolean(selectedProduct.caktoPixAvailable);
+    const aquaFedexOnly = selectedProduct.id.startsWith('aquablast-');
+    const standardInput = document.querySelector('input[name="shippingService"][value="standard"]');
+    if (standardInput && aquaFedexOnly) {
+      standardInput.value = 'fedex';
+      cart.shippingService = 'fedex';
+      Storefront.putCart(cart);
+    }
+    if (standardInput && !aquaFedexOnly) standardInput.value = 'standard';
+    const sedexChoice = document.querySelector('input[name="shippingService"][value="sedex"]')?.closest('.delivery-choice');
+    if (sedexChoice) {
+      sedexChoice.hidden = aquaFedexOnly;
+      sedexChoice.classList.toggle('hidden', aquaFedexOnly);
+    }
     $('cardMethodButton').hidden = !cardAvailable;
     $('pixMethodButton').hidden = !pixAvailable;
     if (!cardAvailable && !pixAvailable) throw new Error('Nenhuma forma de pagamento está configurada para este produto.');

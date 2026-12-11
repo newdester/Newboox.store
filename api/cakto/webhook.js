@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { caktoOfferIdFor, caktoWebhookSecret } from '../_lib/cakto.js';
 import { rateLimit, sendRateHeaders } from '../_lib/rate-limit.js';
 import { sendMetaPurchase } from '../_lib/meta-capi.js';
+import { STORE_PRODUCTS } from '../../assets/js/product-catalog.js';
 
 const header = (request, name) => String(request.headers?.[name.toLowerCase()] || '');
 const sameSecret = (left, right) => {
@@ -32,14 +33,13 @@ function orderRecords(data) {
   return data && typeof data === 'object' ? [data] : [];
 }
 
-function asMetaPayment(order) {
+function asMetaPayment(order, product) {
   const customer = order.customer || {};
   const address = order.address || {};
   const nameParts = String(customer.name || '').trim().split(/\s+/).filter(Boolean);
   const amount = Number(order.amount);
-  const baseAmount = Number(order.baseAmount);
-  const unitPrice = Number(order.offer?.price) || 59.91;
-  const quantity = Math.max(1, Math.min(20, Number(order.quantity) || Math.round((baseAmount || amount) / unitPrice) || 1));
+  const packageQuantity = Math.max(1, Math.min(10, Number(order.quantity) || 1));
+  const quantity = Math.max(1, Math.min(20, Number(order.metadata?.quantity) || packageQuantity * Number(product?.units || 1)));
   const baseUrl = String(process.env.PUBLIC_BASE_URL || 'https://newboox.store').replace(/\/$/, '');
   return {
     id: String(order.id),
@@ -51,7 +51,8 @@ function asMetaPayment(order) {
     external_reference: `cakto:${order.id}`,
     payer: { email: String(customer.email || '') },
     metadata: {
-      product_id: 'aquablast-unit',
+      product_id: product?.id || 'aquablast-unit-azul',
+      ...(product?.color ? { color: product.color } : {}),
       quantity,
       customer_email: String(customer.email || ''),
       customer_phone: String(customer.phone || '').replace(/\D/g, '').slice(0, 15),
@@ -105,11 +106,20 @@ export default async function handler(request, response) {
     return response.status(400).json({ error: 'Notificação da Cakto inválida.' });
   }
 
-  const configuredOfferId = caktoOfferIdFor({ caktoOfferKey: 'AQUABLAST' });
-  if (event === 'purchase_approved' && configuredOfferId) {
+  const aquaOfferProducts = STORE_PRODUCTS.filter(product => product.id.startsWith('aquablast-'));
+  const productsByOfferId = new Map();
+  for (const product of aquaOfferProducts) {
+    const offerId = caktoOfferIdFor(product);
+    if (!offerId) continue;
+    productsByOfferId.set(offerId, [...(productsByOfferId.get(offerId) || []), product]);
+  }
+  if (event === 'purchase_approved' && productsByOfferId.size) {
     for (const order of records) {
-      if (order.status !== 'paid' || String(order.offer?.id || '') !== configuredOfferId || !order.id) continue;
-      const result = await sendMetaPurchase(asMetaPayment(order));
+      const offerId = String(order.offer?.id || '');
+      const candidates = productsByOfferId.get(offerId) || [];
+      if (order.status !== 'paid' || !candidates.length || !order.id) continue;
+      const product = candidates.find(item => item.id === String(order.metadata?.product_id || '')) || candidates[0];
+      const result = await sendMetaPurchase(asMetaPayment(order, product));
       if (!result.sent) {
         console.error('Cakto purchase accepted but Meta CAPI did not confirm', {
           eventId: result.eventId,
