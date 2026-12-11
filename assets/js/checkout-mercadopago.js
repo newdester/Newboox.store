@@ -115,7 +115,10 @@ const cardDeclines = {
     $('standardDeliveryWindow').textContent = deliveryWindow;
     const destination = [$('city').value.trim(), $('district').value.trim()].filter(Boolean).join(', ');
     $('deliveryDestination').textContent = destination ? `Entrega para ${destination}` : '';
-    $('checkoutItem').innerHTML = `<div class="cart-line"><img src="${cart.image}" alt=""><div><p class="cart-name">${selectedProduct.title}</p><span class="cart-meta">${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'} · ${brl(selectedProduct.price)} por unidade</span></div><b class="cart-price">${brl(subtotal)}</b></div>`;
+    const checkoutPriceLabel = selectedProduct.units > 1
+      ? `${totalUnits} unidades no kit · ${brl(selectedProduct.price)} por kit`
+      : `${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'} · ${brl(selectedProduct.price)} por unidade`;
+    $('checkoutItem').innerHTML = `<div class="cart-line"><img src="${cart.image}" alt=""><div><p class="cart-name">${selectedProduct.title}</p><span class="cart-meta">${checkoutPriceLabel}</span></div><b class="cart-price">${brl(subtotal)}</b></div>`;
     $('productSubtotal').textContent = brl(subtotal);
     $('checkoutShipping').textContent = showShipping ? (shipping ? brl(shipping) : 'GRÁTIS') : 'Após o CEP';
     $('shippingLabel').textContent = showShipping ? (isSedex ? 'SEDEX' : 'Entrega padrão') : 'Frete';

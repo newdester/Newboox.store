@@ -30,7 +30,18 @@ export const Storefront = (() => {
   const kitQuantityFor = cart => Math.min(10, Math.max(1, Number.parseInt(cart?.kitQuantity, 10) || 1));
   const shippingServiceFor = cart => cart?.shippingService === 'sedex' ? 'sedex' : 'standard';
   const extrasFor = cart => SHIPPING_OPTIONS[shippingServiceFor(cart)].price;
-  const totalsFor = cart => orderTotals(unitPrice(cart?.id), kitQuantityFor(cart), extrasFor(cart));
+  const totalsFor = cart => {
+    const product = kitById(cart?.id);
+    const quantity = kitQuantityFor(cart);
+    const shipping = extrasFor(cart);
+    const totals = orderTotals(product?.price ?? 0, quantity, shipping);
+    if (Number.isFinite(Number(product?.pixPrice))) {
+      const cents = (value) => Math.round(Number(value || 0) * 100);
+      totals.pixTotal = (cents(product.pixPrice) * quantity + cents(shipping)) / 100;
+      totals.pixDiscount = Math.max(0, totals.total - totals.pixTotal);
+    }
+    return totals;
+  };
   const totalFor = cart => totalsFor(cart).total;
 
   const legacyCart = () => {
@@ -113,7 +124,10 @@ export const Storefront = (() => {
     const checkoutLink = document.querySelector('#checkoutLink');
     checkoutLink?.setAttribute('href', PAYMENT_URL);
     checkoutLink?.classList.remove('hidden');
-    root.innerHTML = `<div class="cart-line"><img src="${kit.image}" alt=""><div class="cart-line__content"><p class="cart-name">${kit.title}</p><span class="cart-meta">${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'} · ${brl(kit.price)} por unidade</span><div class="cart-quantity" aria-label="Quantidade"><button type="button" data-decrease aria-label="Diminuir quantidade">−</button><strong>${cart.kitQuantity}</strong><button type="button" data-increase aria-label="Aumentar quantidade">+</button></div><button class="remove" data-remove>Remover</button></div><b class="cart-price">${brl(subtotal)}</b></div>`;
+    const cartPriceLabel = kit.units > 1
+      ? `${totalUnits} unidades no kit · ${brl(kit.price)} por kit`
+      : `${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'} · ${brl(kit.price)} por unidade`;
+    root.innerHTML = `<div class="cart-line"><img src="${kit.image}" alt=""><div class="cart-line__content"><p class="cart-name">${kit.title}</p><span class="cart-meta">${cartPriceLabel}</span><div class="cart-quantity" aria-label="Quantidade"><button type="button" data-decrease aria-label="Diminuir quantidade">−</button><strong>${cart.kitQuantity}</strong><button type="button" data-increase aria-label="Aumentar quantidade">+</button></div><button class="remove" data-remove>Remover</button></div><b class="cart-price">${brl(subtotal)}</b></div>`;
     set('#subtotal', brl(subtotal));
     set('#shippingFree', 'GRÁTIS');
     set('#total', brl(subtotal));

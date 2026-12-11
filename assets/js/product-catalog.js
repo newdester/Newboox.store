@@ -41,11 +41,51 @@ export const LAMP_VARIANTS = [
   currency: 'BRL'
 }));
 
+const AQUABLAST_SINGLE = {
+  id: 'aquablast-unit',
+  title: 'AquaBlast · Lançador elétrico de água',
+  url: '/agua',
+  price: 159.24,
+  pixPrice: 129.21,
+  maxInstallments: 12,
+  available: true,
+  units: 1,
+  currency: 'BRL'
+};
+
+export const AQUABLAST_VARIANTS = [
+  { color: 'Azul', code: 'azul', image: '/assets/images/agua/unidade-azul.webp' },
+  { color: 'Preto', code: 'preto', image: '/assets/images/agua/unidade-preta.webp' }
+].map(({ color, code, image }) => ({
+  ...AQUABLAST_SINGLE,
+  id: `${AQUABLAST_SINGLE.id}-${code}`,
+  title: `${AQUABLAST_SINGLE.title} · ${color}`,
+  color,
+  image
+}));
+
+export const AQUABLAST_KIT = {
+  id: 'aquablast-kit-2',
+  title: 'AquaBlast · Kit com 2 unidades (azul + preto)',
+  url: '/agua',
+  image: '/assets/images/agua/kit-azul-preto.webp',
+  price: 249.36,
+  pixPrice: 219.31,
+  maxInstallments: 12,
+  available: true,
+  units: 2,
+  color: '1 azul + 1 preto',
+  currency: 'BRL'
+};
+
+export const AQUABLAST_PRODUCTS = [...AQUABLAST_VARIANTS, AQUABLAST_KIT];
+
 export const STORE_PRODUCTS = [
   ...WASHER_VARIANTS.map(product => ({ ...product, url: '/', image: WASHER_IMAGE })),
   GAME_PRODUCT,
   ...GAME_VARIANTS,
   ...LAMP_VARIANTS,
+  ...AQUABLAST_PRODUCTS,
   {
     id: 'meleira-200ml',
     title: 'Meleira dosadora acrílica · 200 ml',

@@ -5,7 +5,7 @@ import { SHIPPING_OPTIONS } from '../../assets/js/shipping-rules.js';
 const asProduct = variant => ({
   ...variant,
   cardPrice: variant.price,
-  cashPrice: variant.price,
+  cashPrice: Number.isFinite(Number(variant.pixPrice)) ? variant.pixPrice : variant.price,
   shipping: SHIPPING_OPTIONS.standard.price,
   total: variant.price,
   deliveryMinDays: SHIPPING_OPTIONS.standard.minDays,
@@ -29,6 +29,10 @@ export function shippingAmount(product, quantity = 1, shippingService = 'standar
 }
 
 export function paymentAmount(product, quantity = 1, shippingService = 'standard', paymentMethod) {
-  const totals = orderTotals(product.price, quantityFrom(quantity), shippingAmount(product, quantity, shippingService));
+  const count = quantityFrom(quantity);
+  if (paymentMethod === 'pix' && Number.isFinite(Number(product?.pixPrice))) {
+    return (Math.round(Number(product.pixPrice) * 100) * count + Math.round(shippingAmount(product, count, shippingService) * 100)) / 100;
+  }
+  const totals = orderTotals(product.price, count, shippingAmount(product, count, shippingService));
   return paymentMethod === 'pix' ? totals.pixTotal : totals.total;
 }

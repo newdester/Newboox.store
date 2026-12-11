@@ -2,7 +2,7 @@
 
 ## Fluxo implementado
 
-`/` ou `/game` → `/cart` → `/checkout` → `/thank-you`
+`/`, `/game`, `/lampada`, `/mel` ou `/agua` → `/cart` → `/checkout` → `/thank-you`
 
 O carrinho aceita um modelo por pedido e salva o produto e a quantidade no navegador. A vitrine, o carrinho e o checkout compartilham o mesmo catálogo validado no servidor.
 
@@ -23,7 +23,8 @@ O checkout envia InitiateCheckout e AddPaymentInfo no primeiro pagamento iniciad
 
 - Lavadora SOARFLY: **R$ 189,00** em 127 V ou 220 V e **R$ 232,90** na versão bivolt, em até 12x no cartão.
 - Game R36S 64 GB: **R$ 78,41** em até 3x sem juros no cartão ou **R$ 70,57** no Pix.
-- **Entrega padrão grátis**, com prazo estimado de **8 a 12 dias úteis**.
+- AquaBlast: **R$ 159,24** por unidade (12x de R$ 13,27 ou R$ 129,21 no Pix); kit azul + preto por **R$ 249,36** (12x de R$ 20,78 ou R$ 219,31 no Pix).
+- **Entrega padrão grátis**, com prazo estimado de **5 a 7 dias corridos** após confirmação do pagamento.
 - **SEDEX** por **R$ 12,36**, com prazo estimado de **2 a 3 dias úteis**.
 - Ao concluir os dados, o cliente escolhe saldo Mercado Pago, Pix ou cartão de crédito. O checkout só gera um Pix após a escolha desse meio e cancela o Pix pendente antes de trocar para cartão ou saldo Mercado Pago.
 

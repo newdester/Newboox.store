@@ -182,6 +182,8 @@ http.createServer(async (req, res) => {
     '/lampada/': '/lampada/index.html',
     '/mel': '/mel/index.html',
     '/mel/': '/mel/index.html',
+    '/agua': '/agua/index.html',
+    '/agua/': '/agua/index.html',
     '/admin': '/admin.html',
     '/motorscent': '/index.html',
     '/privacy': '/privacy/index.html',

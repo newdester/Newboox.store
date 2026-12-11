@@ -1,4 +1,4 @@
-const offers = { lavadora: '/', game: '/game', lampada: '/lampada', mel: '/mel' };
+const offers = { lavadora: '/', game: '/game', lampada: '/lampada', mel: '/mel', agua: '/agua' };
 const isOffer = value => Object.prototype.hasOwnProperty.call(offers, value);
 export const offerPaths = Object.freeze(Object.values(offers));
 const lastOfferKey = 'newboox_last_offer';
@@ -9,6 +9,7 @@ export function offerForProduct(product) {
 }
 
 export function savedCartOffer(cart) {
+  if (cart?.id?.startsWith?.('aquablast-')) return 'agua';
   if (cart?.id?.startsWith?.('game-r36s-')) return 'game';
   if (cart?.id?.startsWith?.('soarfly-')) return 'lavadora';
   return null;
