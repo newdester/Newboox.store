@@ -8,6 +8,9 @@ import metaFunnelEvent from './api/meta/event.js';
 import metaPageView from './api/meta/pageview.js';
 import mercadoPagoWebhook from './api/mercadopago/webhook.js';
 import caktoWebhook from './api/cakto/webhook.js';
+import caktoCreatePix from './api/cakto/create-pix.js';
+import caktoStatus from './api/cakto/status.js';
+import { caktoCredentialsConfigured, caktoOfferIdFor, caktoWebhookSecret } from './api/_lib/cakto.js';
 import { paymentAmount, shippingAmount, shippingServiceFrom, storeProduct, storeProducts } from './api/_lib/catalog.js';
 import { sendMetaPurchase } from './api/_lib/meta-capi.js';
 import { localeFromHeaders } from './api/locale.js';
@@ -27,9 +30,10 @@ const allowRequest = (req, scope, limit, windowMs) => {
 };
 const applyRate = (res, quota) => { res.setHeader('X-RateLimit-Remaining', String(quota.remaining)); if (!quota.allowed) res.setHeader('Retry-After', String(quota.retryAfter)); };
 const product = storeProduct();
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.json': 'application/json; charset=utf-8' };
 const reply = (res, status, body) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
 const readBody = req => new Promise((resolve, reject) => { let data = ''; req.on('data', chunk => { data += chunk; if (data.length > 300000) req.destroy(); }); req.on('end', () => { try { resolve(JSON.parse(data || '{}')); } catch { reject(new Error('JSON inválido')); } }); req.on('error', reject); });
+const readRawBody = req => new Promise((resolve, reject) => { const chunks = []; let size = 0; req.on('data', chunk => { size += chunk.length; if (size > 300000) return req.destroy(); chunks.push(chunk); }); req.on('end', () => resolve(Buffer.concat(chunks))); req.on('error', reject); });
 const safeQuantity = value => Math.min(10, Math.max(1, Number.parseInt(value, 10) || 1));
 const safePaymentStatus = async paymentId => {
   if (!config.accessToken || !/^\d+$/.test(String(paymentId))) return null;
@@ -54,9 +58,10 @@ async function processPayment(req, res) {
     const form = body.formData || {};
     const email = String(form.payer?.email || '').trim();
     if (!form.payment_method_id || !/^\S+@\S+\.\S+$/.test(email)) return reply(res, 422, { error: 'Dados de pagamento incompletos.' });
-    const paymentType = form.payment_method_id === 'pix' ? 'bank_transfer' : 'credit_card';
-    if (form.payment_type_id && form.payment_type_id !== paymentType) return reply(res, 422, { error: 'Este meio de pagamento não está disponível.' });
-    const installments = paymentType === 'credit_card' ? Number(form.installments ?? 1) : 1;
+    if (form.payment_method_id === 'pix' || form.payment_method_id === 'account_money' || form.payment_type_id !== 'credit_card' || !form.token) {
+      return reply(res, 422, { error: 'Para Pix, selecione Pix Cakto. Este endpoint aceita apenas cartão de crédito pelo Mercado Pago.' });
+    }
+    const installments = Number(form.installments ?? 1);
     if (!Number.isInteger(installments) || installments < 1 || installments > selectedProduct.maxInstallments) {
       return reply(res, 422, { error: 'Selecione uma opção válida de parcelamento.' });
     }
@@ -96,7 +101,10 @@ async function processPayment(req, res) {
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  if (req.method === 'GET' && url.pathname === '/api/config') return reply(res, 200, { publicKey: config.publicKey, paymentEnabled: Boolean(config.accessToken && config.publicKey), webhookConfigured: Boolean(config.webhookSecret), metaCapiEnabled: Boolean(env.META_PIXEL_ID && env.META_ACCESS_TOKEN), metaPixelMatchesBrowser: Boolean(env.META_PIXEL_ID === '1806290673851071'), metaTestMode: Boolean(env.META_TEST_EVENT_CODE), sedexConfigured: true, shipping: SHIPPING_OPTIONS, product, kits: storeProducts() });
+  if (req.method === 'GET' && url.pathname === '/api/config') {
+    const kits = storeProducts().map(item => ({ ...item, caktoPixAvailable: Boolean(caktoCredentialsConfigured() && caktoOfferIdFor(item)) }));
+    return reply(res, 200, { publicKey: config.publicKey, paymentEnabled: Boolean(config.accessToken && config.publicKey), webhookConfigured: Boolean(config.webhookSecret), caktoConfigured: caktoCredentialsConfigured(), caktoWebhookConfigured: Boolean(caktoWebhookSecret()), metaCapiEnabled: Boolean(env.META_PIXEL_ID && env.META_ACCESS_TOKEN), metaPixelMatchesBrowser: Boolean(env.META_PIXEL_ID === '1513325974075745'), metaTestMode: Boolean(env.META_TEST_EVENT_CODE), sedexConfigured: true, shipping: SHIPPING_OPTIONS, product, kits });
+  }
   if (req.method === 'GET' && url.pathname === '/api/locale') return reply(res, 200, localeFromHeaders(req.headers, 'BR'));
   if (req.method === 'GET' && url.pathname === '/api/payment-status') {
     const quota = allowRequest(req, 'payment-status', 30, 60_000); applyRate(res, quota);
@@ -107,6 +115,19 @@ http.createServer(async (req, res) => {
       const meta = payment.status === 'approved' ? await sendMetaPurchase(payment) : null;
       return reply(res, 200, { paymentId: payment.id, status: payment.status, statusDetail: payment.status_detail, amount: payment.transaction_amount, pix: payment.point_of_interaction?.transaction_data || null, ...(meta ? { metaAccepted: Boolean(meta.sent) } : {}) });
     } catch { return reply(res, 502, { error: 'Não foi possível consultar o pagamento.' }); }
+  }
+  if (req.method === 'GET' && url.pathname === '/api/cakto/status') {
+    const request = { method: req.method, headers: req.headers, socket: req.socket, query: Object.fromEntries(url.searchParams) };
+    const response = { setHeader: (name, value) => res.setHeader(name, value), status(code) { this.code = code; return this; }, json(body) { return reply(res, this.code || 200, body); } };
+    return caktoStatus(request, response);
+  }
+  if (req.method === 'POST' && url.pathname === '/api/cakto/create-pix') {
+    try {
+      const body = await readBody(req);
+      const request = { method: req.method, headers: req.headers, socket: req.socket, body };
+      const response = { setHeader: (name, value) => res.setHeader(name, value), status(code) { this.code = code; return this; }, json(payload) { return reply(res, this.code || 200, payload); } };
+      return caktoCreatePix(request, response);
+    } catch { return reply(res, 400, { error: 'Corpo inválido.' }); }
   }
   if (req.method === 'POST' && url.pathname === '/api/cancel-payment') {
     const quota = allowRequest(req, 'cancel-payment', 8, 60_000); applyRate(res, quota);
@@ -160,8 +181,13 @@ http.createServer(async (req, res) => {
     : null;
   if (webhook) {
     try {
-      const body = req.method === 'POST' ? await readBody(req) : undefined;
-      const request = { method: req.method, headers: req.headers, socket: req.socket, query: Object.fromEntries(url.searchParams), body };
+      let body;
+      let rawBody;
+      if (req.method === 'POST' && url.pathname === '/api/cakto/webhook') {
+        rawBody = await readRawBody(req);
+        body = JSON.parse(rawBody.toString('utf8') || '{}');
+      } else if (req.method === 'POST') body = await readBody(req);
+      const request = { method: req.method, headers: req.headers, socket: req.socket, query: Object.fromEntries(url.searchParams), body, ...(rawBody ? { rawBody } : {}) };
       const response = {
         setHeader: (name, value) => res.setHeader(name, value),
         status(code) { this.code = code; return this; },

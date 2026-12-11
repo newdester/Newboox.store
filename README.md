@@ -13,25 +13,27 @@ O carrinho aceita um modelo por pedido e salva o produto e a quantidade no naveg
 3. Execute `npm start` nesta pasta.
 4. Abra `http://localhost:4173`.
 
-O checkout usa os componentes oficiais do Mercado Pago para cartão, Pix e saldo Mercado Pago. Os campos de cartão são hospedados/tokenizados pelo Mercado Pago: este projeto não grava número de cartão, CVV ou senha.
+O checkout oferece cartão de crédito pelo Brick oficial do Mercado Pago e Pix pela API da Cakto. Os campos do cartão são hospedados/tokenizados pelo Mercado Pago: o projeto não grava número do cartão, CVV ou senha. O Pix só é solicitado depois que a pessoa escolhe esse meio; o QR é gerado localmente a partir do código retornado pela Cakto.
 
 PageView, ViewContent, AddToCart, InitiateCheckout e AddPaymentInfo são enviados pelo Pixel e pela Conversions API com o mesmo `event_id` para deduplicação. Compras aprovadas são confirmadas no servidor e enviadas à Meta. A atribuição usa `_fbp`, `_fbc`/`fbclid`, navegador e IP, além de dados normalizados disponíveis no pagamento. Não mantenha `META_TEST_EVENT_CODE` configurado no ambiente de produção.
 
-O checkout envia InitiateCheckout e AddPaymentInfo no primeiro pagamento iniciado para o carrinho, ao receber um Pix válido, enviar o cartão tokenizado para processamento ou abrir o pagamento com a conta Mercado Pago. Uma troca de método ou uma nova tentativa com o mesmo carrinho usa o mesmo registro.
+O checkout envia InitiateCheckout e AddPaymentInfo quando a pessoa escolhe Pix ou cartão. A aprovação via Cakto é confirmada pela API/webhook, e a compra é enviada à Meta com evento deduplicável pelo ID do pedido.
 
 ## Oferta
 
 - Lavadora SOARFLY: **R$ 189,00** em 127 V ou 220 V e **R$ 232,90** na versão bivolt, em até 12x no cartão.
 - Game R36S 64 GB: **R$ 78,41** em até 3x sem juros no cartão ou **R$ 70,57** no Pix.
-- AquaBlast: **R$ 159,24** por unidade (12x de R$ 13,27 ou R$ 129,21 no Pix); kit azul + preto por **R$ 249,36** (12x de R$ 20,78 ou R$ 219,31 no Pix).
+- AquaBlast: **R$ 66,57** no cartão e **R$ 59,91 no Pix** por unidade (10% de desconto); kit azul + preto por **R$ 133,14** no cartão ou **R$ 119,82 no Pix**. O Mercado Pago mostra as parcelas disponíveis para cada cartão, até o limite configurado no produto.
 - **Entrega padrão grátis**, com prazo estimado de **5 a 7 dias corridos** após confirmação do pagamento.
 - **SEDEX** por **R$ 12,36**, com prazo estimado de **2 a 3 dias úteis**.
-- Ao concluir os dados, o cliente escolhe saldo Mercado Pago, Pix ou cartão de crédito. O checkout só gera um Pix após a escolha desse meio e cancela o Pix pendente antes de trocar para cartão ou saldo Mercado Pago.
+- Ao concluir os dados, o cliente escolhe Pix Cakto ou cartão de crédito Mercado Pago. Um Pix Cakto emitido permanece válido até a expiração; para evitar cobranças duplicadas, o checkout não permite trocar para cartão enquanto o QR continua válido.
 
 ## Antes de produção
 
 - No Vercel, use o repositório `newdester/Newboox.store`, selecione a branch `main` e mantenha o diretório raiz como `./`.
 - Em **Settings → Environment Variables**, cadastre `MP_PUBLIC_KEY` e `MP_ACCESS_TOKEN`; não as coloque em arquivos do projeto.
+- Para Pix AquaBlast, cadastre `CLIENT_ID_CAKTO` (configuração), `API_CAKTO` (secret), `WEBHOOK_CAKTO_SECRET` (secret), `WEBHOOK_LINK_CAKTO` e `CAKTO_OFFER_ID_AQUABLAST` (configurações). A oferta precisa estar ativa e configurada para cobrar **R$ 59,91 por unidade**; o checkout rejeita a cobrança se o valor final devolvido pela Cakto diferir do total apresentado.
+- A chave de API Cakto precisa de `payments` + `write` para gerar Pix e `orders` + `read` para consultar o status. Cadastre no painel a URL `https://newboox.store/api/cakto/webhook`, com o mesmo segredo em `WEBHOOK_CAKTO_SECRET`, e assine `purchase_approved` para confirmar as vendas na Meta.
 - Para salvar o funil no painel entre deploys, crie um banco Redis REST no Upstash e cadastre `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN` como variáveis protegidas da Production na Vercel.
 - Use uma URL pública com HTTPS em `PUBLIC_BASE_URL`.
 - Configure uma notificação (webhook) do Mercado Pago apontando para `/api/mercadopago/webhook`; a assinatura HMAC é validada por `MP_WEBHOOK_SECRET`.

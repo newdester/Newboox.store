@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>AquaBlast · Lançador elétrico de água | Newboox</title>
-  <meta name="description" content="AquaBlast elétrico com recarga USB e luz LED. Escolha uma unidade azul ou preta, ou o kit com 2. Envio grátis para todo o Brasil.">
+  <meta name="description" content="AquaBlast elétrico com recarga USB e luz LED. Confira as formas de pagamento disponíveis na Newboox.">
   <meta property="og:title" content="AquaBlast · Diversão a cada disparo | Newboox">
   <meta property="og:description" content="Lançador de água elétrico, recarregável por USB e com luz LED.">
   <meta property="og:image" content="https://newboox.store/assets/images/agua/visao-geral.webp">
-  <meta property="product:price:amount" content="129.21">
+  <meta property="product:price:amount" content="66.57">
   <meta property="product:price:currency" content="BRL">
   <link rel="canonical" href="https://newboox.store/agua">
   <link rel="preload" as="font" href="/assets/fonts/anton-latin.woff2" type="font/woff2" crossorigin>
@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="/assets/css/store-footer.css?v=4">
   <link rel="stylesheet" href="/assets/css/shipping.css?v=1">
   <link rel="stylesheet" href="/assets/css/agua.css?v=1">
+  <link rel="stylesheet" href="/assets/css/agua-reviews.css?v=2">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/images/trust/newboox-logo-blue.png">
 </head>
 <body class="store-editorial">
@@ -29,7 +30,7 @@
     <div class="shell site-header__inner">
       <a class="wordmark newboox-brand-lockup" href="/agua" aria-label="Newboox — AquaBlast"><img class="newboox-brand-mark" src="/assets/images/trust/newboox-logo-blue.png" alt="" width="32" height="32" decoding="async"><span>Newboox<span class="editorial-wordmark-dot" aria-hidden="true">.</span></span></a>
       <nav class="editorial-nav" aria-label="Informações do AquaBlast">
-        <a href="#recursos">Recursos</a><a href="#conteudo">O que vem</a><a href="#duvidas">Dúvidas</a>
+        <a href="#recursos">Recursos</a><a href="#avaliacoes">Avaliações</a><a href="#conteudo">O que vem</a><a href="#duvidas">Dúvidas</a>
       </nav>
       <a class="cart-link" href="/cart?oferta=agua">Carrinho <span data-cart-count>0</span></a>
     </div>
@@ -65,15 +66,15 @@
         <div class="price-panel editorial-price-panel" id="agua-prices" data-offer-prices>
           <p class="agua-selected-offer" id="agua-selected-offer">Uma unidade · Azul</p>
           <div class="editorial-price-options">
-            <div class="editorial-price-method editorial-price-method--pix">
+            <div class="editorial-price-method editorial-price-method--pix" id="agua-pix-method" hidden>
               <span class="editorial-price-method__label">À vista no Pix</span>
-              <strong class="price" id="agua-pix">R$ 129,21</strong>
-              <span class="editorial-price-method__terms">Pagamento via Pix</span>
+              <strong class="price" id="agua-pix">R$ 59,91</strong>
+              <span class="editorial-price-method__terms">10% de desconto · Pix pela Cakto</span>
             </div>
             <div class="editorial-price-method">
               <span class="editorial-price-method__label">No cartão</span>
-              <strong class="price" id="agua-price">R$ 159,24</strong>
-              <span class="editorial-price-method__terms" id="agua-installments">12x de R$ 13,27 sem juros</span>
+              <strong class="price" id="agua-price">R$ 66,57</strong>
+              <span class="editorial-price-method__terms" id="agua-installments">Até 12x sem juros no Mercado Pago</span>
             </div>
           </div>
         </div>
@@ -103,7 +104,7 @@
             <label class="offer-quantity" for="agua-quantity">Quantidade de ofertas
               <select id="agua-quantity" name="quantity"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
             </label>
-            <div class="order-total" id="agua-total" data-order-total aria-live="polite" hidden><span>Total dos produtos</span><strong id="agua-order-total" data-order-card></strong><span id="agua-order-pix" data-order-pix></span></div>
+            <div class="order-total" id="agua-total" data-order-total aria-live="polite" hidden><span>Total dos produtos</span><strong id="agua-order-total" data-order-card></strong><span id="agua-order-pix" data-order-pix hidden></span></div>
           </div>
           <p class="cart-replacement-note" id="agua-cart-note" data-cart-note hidden>A oferta selecionada substituirá o item que já está no carrinho.</p>
           <button class="add-to-cart" type="submit" disabled>Adicionar ao carrinho</button>
@@ -117,15 +118,15 @@
             <p>Após a confirmação do pagamento.</p>
             <p data-delivery-place aria-live="polite">Entrega para todo o Brasil</p>
           </section>
-          <div class="purchase-info__row"><img src="/assets/images/trust/mercado-pago.png" alt="Mercado Pago" width="1049" height="426" decoding="async"><span>Pix, cartão de crédito ou saldo Mercado Pago</span></div>
+            <div class="purchase-info__row"><img src="/assets/images/trust/mercado-pago.png" alt="Cartão de crédito processado pelo Mercado Pago" width="1049" height="426" decoding="async"><span data-cakto-pix-copy hidden>Pix via Cakto · cartão de crédito pelo Mercado Pago</span><span data-card-only-copy>Cartão de crédito pelo Mercado Pago</span></div>
         </div>
       </div>
     </section>
 
     <section class="agua-trust-strip" aria-label="Informações da compra">
       <p><strong>Frete grátis</strong><span>Para todo o Brasil</span></p>
-      <p><strong>Pagamento seguro</strong><span>Processado pelo Mercado Pago</span></p>
-      <p><strong>Escolha sua cor</strong><span>Azul, preto ou kit com as duas</span></p>
+      <p><strong>Pagamento seguro</strong><span data-cakto-pix-copy hidden>Pix pela Cakto · cartão pelo Mercado Pago</span><span data-card-only-copy>Cartão pelo Mercado Pago</span></p>
+      <p><strong>Escolha sua cor</strong><span>Azul ou preto</span></p>
     </section>
 
     <section class="editorial-contrast editorial-wide" aria-label="AquaBlast em funcionamento">
@@ -157,12 +158,29 @@
       </div>
     </section>
 
+    <section class="details agua-reviews" id="avaliacoes" aria-labelledby="agua-reviews-title">
+      <p class="editorial-eyebrow">Relatos e mídia da oferta AquaBlast original</p>
+      <h2 class="editorial-display" id="agua-reviews-title">Veja o AquaBlast <span class="editorial-highlight">em uso.</span></h2>
+      <div class="agua-review-summary" aria-label="Avaliação publicada na página original">
+        <strong>4,9 <span>/ 5</span></strong><span class="agua-review-stars" aria-hidden="true">★★★★★</span><span><b data-agua-review-count>93</b> avaliações</span>
+      </div>
+      <p class="agua-review-source-note">Fonte: página original da oferta AquaBlast. São avaliações e mídias publicadas ali, não avaliações novas da Newboox. Datas e horários aparecem quando foram informados na origem.</p>
+      <h3 class="agua-reviews-subtitle">Vídeos enviados por clientes</h3>
+      <div class="agua-video-grid" id="agua-video-grid"></div>
+      <h3 class="agua-reviews-subtitle">Avaliações</h3>
+      <div class="agua-review-grid" id="agua-review-grid" aria-live="polite"></div>
+      <nav class="agua-review-pagination" aria-label="Paginação das avaliações">
+        <button class="button button--secondary" type="button" data-review-page="prev" disabled>Anterior</button>
+        <span id="agua-review-page-status" aria-live="polite"></span>
+        <button class="button button--secondary" type="button" data-review-page="next">Próxima</button>
+      </nav>
+    </section>
     <section class="details agua-faq" id="duvidas" aria-labelledby="agua-faq-title">
       <h2 class="editorial-display" id="agua-faq-title">Perguntas frequentes</h2>
       <details><summary>Como funciona o AquaBlast?</summary><p>Ele usa acionamento elétrico. Encha o reservatório, instale a bateria carregada e acione o lançador durante a brincadeira.</p></details>
       <details><summary>Quais cores estão disponíveis?</summary><p>Você pode escolher uma unidade azul ou preta. O kit promocional vem com uma unidade azul e uma preta.</p></details>
       <details><summary>O que acompanha cada unidade?</summary><p>Um lançador AquaBlast, um reservatório de água, uma bateria recarregável e um cabo USB.</p></details>
-      <details><summary>Como posso pagar?</summary><p>Pix, cartão de crédito ou saldo Mercado Pago. As opções aparecem na etapa de pagamento.</p></details>
+      <details><summary>Como posso pagar?</summary><p data-cakto-pix-copy hidden>Você pode pagar por Pix com 10% de desconto pela Cakto ou usar cartão de crédito pelo Mercado Pago.</p><p data-card-only-copy>O checkout mostra as formas de pagamento disponíveis. O cartão de crédito é processado pelo Mercado Pago.</p></details>
       <details><summary>Quais são as condições de entrega?</summary><p>A entrega padrão é grátis para o Brasil, com prazo estimado de 5 a 7 dias corridos após a confirmação do pagamento. As opções adicionais aparecem no checkout.</p></details>
       <details><summary>Onde vejo as regras de troca e devolução?</summary><p>Consulte os <a href="/terms?oferta=agua">Termos de Compra</a> da Newboox.</p></details>
     </section>
@@ -177,13 +195,14 @@
       <div class="store-footer__columns">
         <div><a class="store-footer__wordmark newboox-brand-lockup" href="/agua"><img class="newboox-brand-mark" src="/assets/images/trust/newboox-logo-blue.png" alt="" width="38" height="38" decoding="async"><span>Newboox</span></a><p>CNPJ 57.025.021/0001-89</p></div>
         <nav aria-label="Informações da loja"><h2 class="store-footer__title">Informações</h2><ul><li><a href="#entrega">Entrega e pagamento</a></li><li><a href="#duvidas">Perguntas frequentes</a></li><li><a href="/terms?oferta=agua">Termos de compra</a></li><li><a href="/privacy?oferta=agua">Política de privacidade</a></li></ul></nav>
-        <div class="store-footer__payments"><h2 class="store-footer__title">Pagamento processado por</h2><img class="store-footer__payment-logo" src="/assets/images/trust/mercado-pago.png" alt="Mercado Pago" width="1049" height="426" loading="lazy" decoding="async"><p>Pix, cartão de crédito e saldo Mercado Pago</p><ul class="payment-brands" aria-label="Bandeiras de cartão processadas pelo Mercado Pago"><li><img src="/assets/images/trust/visa.png" alt="Visa" loading="lazy" decoding="async"></li><li><img src="/assets/images/trust/mastercard.png" alt="Mastercard" loading="lazy" decoding="async"></li><li><img src="/assets/images/trust/amex.svg" alt="American Express" loading="lazy" decoding="async"></li></ul><div class="store-footer__security"><span class="store-footer__https"><span class="store-footer__lock" aria-hidden="true"></span>Conexão HTTPS</span><a href="https://www.reclameaqui.com.br/detector-site-confiavel/" target="_blank" rel="noopener noreferrer">Consultar no Reclame AQUI ↗</a></div></div>
+        <div class="store-footer__payments"><h2 class="store-footer__title">Provedores de pagamento</h2><img class="store-footer__payment-logo" src="/assets/images/trust/mercado-pago.png" alt="Cartão de crédito processado pelo Mercado Pago" width="1049" height="426" loading="lazy" decoding="async"><p>Pix via Cakto · cartão de crédito pelo Mercado Pago em até 12x sem juros</p><ul class="payment-brands" aria-label="Bandeiras de cartão processadas pelo Mercado Pago"><li><img src="/assets/images/trust/visa.png" alt="Visa" loading="lazy" decoding="async"></li><li><img src="/assets/images/trust/mastercard.png" alt="Mastercard" loading="lazy" decoding="async"></li><li><img src="/assets/images/trust/amex.svg" alt="American Express" loading="lazy" decoding="async"></li></ul><div class="store-footer__security"><span class="store-footer__https"><span class="store-footer__lock" aria-hidden="true"></span>Conexão HTTPS</span><a href="https://www.reclameaqui.com.br/detector-site-confiavel/" target="_blank" rel="noopener noreferrer">Consultar no Reclame AQUI ↗</a></div></div>
       </div>
       <div class="store-footer__legal">© 2026 Newboox</div>
     </div>
   </footer>
   <script>window.META_AUTO_PAGEVIEW = false;</script>
   <script defer src="/assets/js/meta-pixel.js?v=20261211-agua"></script>
+  <script type="module" src="/assets/js/agua-reviews.js?v=2"></script>
   <script type="module" src="/assets/js/agua-offer.js?v=1"></script>
 </body>
 </html>

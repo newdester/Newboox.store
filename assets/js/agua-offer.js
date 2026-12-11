@@ -12,14 +12,10 @@ const selectedProduct = () => form.elements.pack.value === 'kit'
   : Storefront.kitById(AQUABLAST_VARIANTS.find(item => item.color.toLowerCase() === form.elements.color.value)?.id);
 const currentCart = () => Storefront.getCart();
 
-function brlInstallment(amount, installments) {
-  const cents = Math.round(Number(amount) * 100);
-  return Storefront.brl(Math.floor(cents / installments) / 100);
-}
-
 function renderOffer() {
   const product = selectedProduct();
   const cart = currentCart();
+  const pixAvailable = Boolean(product?.caktoPixAvailable);
   document.querySelector('[data-cart-count]').textContent = String(cart?.kitQuantity || 0);
   document.querySelector('#agua-color-fieldset').hidden = form.elements.pack.value === 'kit';
   document.querySelector('#agua-selected-offer').textContent = product?.units > 1
@@ -27,13 +23,17 @@ function renderOffer() {
     : `Uma unidade · ${product?.color || 'Azul'}`;
   submit.disabled = !product;
   document.querySelector('#agua-prices').hidden = !product;
+  document.querySelector('#agua-pix-method').hidden = !pixAvailable;
+  document.querySelector('#agua-order-pix').hidden = !pixAvailable;
+  document.querySelectorAll('[data-cakto-pix-copy]').forEach(node => { node.hidden = !pixAvailable; });
+  document.querySelectorAll('[data-card-only-copy]').forEach(node => { node.hidden = pixAvailable; });
   document.querySelector('#agua-cart-note').hidden = !cart || cart.id === product?.id;
   status.textContent = product ? '' : 'Esta opção está indisponível no momento.';
   if (!product) return;
 
   document.querySelector('#agua-price').textContent = Storefront.brl(product.price);
   document.querySelector('#agua-pix').textContent = Storefront.brl(product.pixPrice);
-  document.querySelector('#agua-installments').textContent = `${product.maxInstallments}x de ${brlInstallment(product.price, product.maxInstallments)} sem juros`;
+  document.querySelector('#agua-installments').textContent = `Até ${product.maxInstallments}x sem juros no Mercado Pago`;
   const count = quantity();
   const totals = Storefront.totalsFor({ ...product, kitQuantity: count, shippingService: 'standard' });
   document.querySelector('#agua-total').hidden = count === 1;

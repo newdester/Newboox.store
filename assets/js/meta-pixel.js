@@ -1,5 +1,5 @@
 (() => {
-  const PIXEL_ID = '1806290673851071';
+  const PIXEL_ID = '1513325974075745';
   const ATTRIBUTION_KEY = 'newboox_meta_attribution_v1';
   const readCookie = name => {
     const prefix = `${name}=`;
@@ -11,12 +11,18 @@
   };
   const captureAttribution = () => {
     const stored = readStoredAttribution();
-    const fbclid = new URLSearchParams(location.search).get('fbclid') || stored.fbclid || '';
+    const query = new URLSearchParams(location.search);
+    const fbclid = query.get('fbclid') || stored.fbclid || '';
     const fbc = readCookie('_fbc') || stored.fbc || (fbclid ? `fb.1.${Date.now()}.${fbclid}` : '');
     const attribution = {
       fbp: readCookie('_fbp') || stored.fbp || '',
       fbc,
       fbclid,
+      utm_source: query.get('utm_source') || stored.utm_source || '',
+      utm_medium: query.get('utm_medium') || stored.utm_medium || '',
+      utm_campaign: query.get('utm_campaign') || stored.utm_campaign || '',
+      utm_term: query.get('utm_term') || stored.utm_term || '',
+      utm_content: query.get('utm_content') || stored.utm_content || '',
       sourceUrl: stored.sourceUrl || location.href,
       referrerUrl: stored.referrerUrl || document.referrer || '',
       capturedAt: stored.capturedAt || Date.now()

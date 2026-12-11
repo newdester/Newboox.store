@@ -34,9 +34,11 @@ const cardDeclines = {
   let activeStep = 1;
   let activeMethod = '';
   let pendingPixPaymentId = null;
+  let pendingPixProvider = '';
+  let caktoPixAmount = null;
+  let pixAttemptKey = '';
   let pixPollVersion = 0;
   let pixGenerating = false;
-  let pixCancelling = false;
   let paymentTracked = false;
 
   const showStep = (step, scroll = true) => {
@@ -94,6 +96,7 @@ const cardDeclines = {
       address: customer.address,
       number: customer.number,
       complement: customer.complement,
+      neighborhood: customer.neighborhood,
       city: customer.city,
       state: customer.district
     }
@@ -118,21 +121,39 @@ const cardDeclines = {
     const checkoutPriceLabel = selectedProduct.units > 1
       ? `${totalUnits} unidades no kit · ${brl(selectedProduct.price)} por kit`
       : `${totalUnits} ${totalUnits === 1 ? 'unidade' : 'unidades'} · ${brl(selectedProduct.price)} por unidade`;
-    $('checkoutItem').innerHTML = `<div class="cart-line"><img src="${cart.image}" alt=""><div><p class="cart-name">${selectedProduct.title}</p><span class="cart-meta">${checkoutPriceLabel}</span></div><b class="cart-price">${brl(subtotal)}</b></div>`;
+    const line = document.createElement('div');
+    line.className = 'cart-line';
+    const image = document.createElement('img');
+    image.src = selectedProduct.image || '/assets/images/trust/newboox-logo-blue.png';
+    image.alt = '';
+    image.loading = 'lazy';
+    const details = document.createElement('div');
+    const title = document.createElement('p');
+    title.className = 'cart-name';
+    title.textContent = selectedProduct.title;
+    const meta = document.createElement('span');
+    meta.className = 'cart-meta';
+    meta.textContent = checkoutPriceLabel;
+    details.append(title, meta);
+    const price = document.createElement('b');
+    price.className = 'cart-price';
+    price.textContent = brl(subtotal);
+    line.append(image, details, price);
+    $('checkoutItem').replaceChildren(line);
     $('productSubtotal').textContent = brl(subtotal);
     $('checkoutShipping').textContent = showShipping ? (shipping ? brl(shipping) : 'GRÁTIS') : 'Após o CEP';
     $('shippingLabel').textContent = showShipping ? (isSedex ? 'SEDEX' : 'Entrega padrão') : 'Frete';
     const expressPrice = $('expressShippingPrice');
     expressPrice.classList.toggle('hidden', !isSedex);
     expressPrice.textContent = isSedex ? brl(shipping) : '';
-    $('checkoutPixDiscount').classList.toggle('hidden', !payingPix);
+    $('checkoutPixDiscount').classList.toggle('hidden', !payingPix || !selectedProduct.caktoPixAvailable);
     $('checkoutPixDiscountValue').textContent = '−' + brl(pixDiscount);
-    $('checkoutPixOffer').classList.toggle('hidden', payingPix);
-    $('checkoutPixTotal').textContent = brl(pixTotal);
+    $('checkoutPixOffer').classList.toggle('hidden', payingPix || !selectedProduct.caktoPixAvailable);
+    $('checkoutPixTotal').textContent = brl(caktoPixAmount ?? pixTotal);
     $('totalLabel').textContent = payingPix ? 'Total no Pix' : (showShipping ? 'Total' : 'Total dos produtos');
-    $('checkoutTotalBottom').textContent = brl(payingPix ? pixTotal : total);
+    $('checkoutTotalBottom').textContent = brl(payingPix ? (caktoPixAmount ?? pixTotal) : total);
     document.querySelectorAll('[data-payment-total]').forEach(node => {
-      node.textContent = brl(node.dataset.paymentTotal === 'pix' ? pixTotal : total);
+      node.textContent = brl(node.dataset.paymentTotal === 'pix' ? (caktoPixAmount ?? pixTotal) : total);
     });
     $('footerCurrency').textContent = showShipping ? `${deliveryText} · Pagamento em BRL` : 'Pagamento em BRL';
   }
@@ -154,7 +175,6 @@ const cardDeclines = {
 
   async function postPayment(formData) {
     setStatus('Processando pagamento com segurança…');
-    if (formData.payment_method_id !== 'pix' && formData.token) trackPaymentStart(Storefront.totalFor(cart));
     const response = await fetch('/api/process_payment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payloadBase(formData)) });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.cause || result.error || 'Pagamento não autorizado.');
@@ -179,16 +199,19 @@ const cardDeclines = {
   function renderPix(result) {
     const pix = result.pix || {};
     pendingPixPaymentId = String(result.paymentId || '');
+    pendingPixProvider = String(result.provider || 'mercadopago');
+    caktoPixAmount = Number.isFinite(Number(result.amount)) ? Number(result.amount) : Storefront.totalsFor(cart).pixTotal;
     const pollVersion = ++pixPollVersion;
     $('pixActions').classList.add('hidden');
     $('pixResult').classList.remove('hidden');
     if (pix.qr_code_base64) $('pixQr').src = `data:image/png;base64,${pix.qr_code_base64}`;
     $('pixCode').value = pix.qr_code || '';
-    $('pixLink').href = pix.ticket_url || '#';
     setStatus('Pix gerado. Pague pelo aplicativo do seu banco.');
-    if (pendingPixPaymentId && (pix.qr_code || pix.qr_code_base64 || pix.ticket_url)) {
-      trackPaymentStart(result.amount ?? Storefront.totalsFor(cart).pixTotal);
-    }
+    const expiration = pix.expirationDate ? new Date(pix.expirationDate) : null;
+    $('pixExpiration').textContent = expiration && !Number.isNaN(expiration.valueOf())
+      ? `Este código expira em ${new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(expiration)}.`
+      : 'O código Pix permanece válido até a expiração informada pelo banco.';
+    renderSummary();
     pollPix(result.paymentId, pollVersion);
   }
 
@@ -198,17 +221,36 @@ const cardDeclines = {
       await new Promise(resolve => setTimeout(resolve, 5000));
       if (pollVersion !== pixPollVersion || String(paymentId) !== pendingPixPaymentId) return;
       try {
-        const response = await fetch(`/api/payment-status?paymentId=${encodeURIComponent(paymentId)}`, { cache: 'no-store' });
+        const statusUrl = pendingPixProvider === 'cakto'
+          ? `/api/cakto/status?orderId=${encodeURIComponent(paymentId)}`
+          : `/api/payment-status?paymentId=${encodeURIComponent(paymentId)}`;
+        const response = await fetch(statusUrl, { cache: 'no-store' });
         if (!response.ok) continue;
         const payment = await response.json();
         if (payment.status === 'approved') {
           const saved = { ...JSON.parse(sessionStorage.getItem(Storefront.PAYMENT) || '{}'), ...payment, status: 'approved' };
           sessionStorage.setItem(Storefront.PAYMENT, JSON.stringify(saved));
-          Storefront.track?.('Purchase', cart, { value: payment.amount, currency: 'BRL', order_id: saved.orderId }, `mp_payment_${payment.paymentId || paymentId}`);
+          const eventId = pendingPixProvider === 'cakto'
+            ? `cakto_order_${payment.orderId || paymentId}`
+            : `mp_payment_${payment.paymentId || paymentId}`;
+          Storefront.track?.('Purchase', cart, { value: payment.amount, currency: 'BRL', order_id: saved.orderId || saved.paymentId }, eventId);
           location.assign(Storefront.paymentPath('/thank-you'));
           return;
         }
-        if (['rejected', 'cancelled', 'refunded', 'charged_back'].includes(payment.status)) {
+        if (['rejected', 'cancelled', 'expired', 'refunded', 'charged_back'].includes(payment.status)) {
+          pendingPixPaymentId = null;
+          pendingPixProvider = '';
+          caktoPixAmount = null;
+          pixAttemptKey = '';
+          $('pixActions').classList.remove('hidden');
+          $('pixResult').classList.add('hidden');
+          $('pixQr').removeAttribute('src');
+          $('pixCode').value = '';
+          $('pixExpiration').textContent = '';
+          $('generatePix').disabled = false;
+          $('generatePix').textContent = 'Gerar novo Pix';
+          $('cardMethodButton').disabled = !config.paymentEnabled;
+          renderSummary();
           setStatus('O Pix não pôde ser concluído. Gere um novo código para tentar novamente.', true);
           return;
         }
@@ -218,42 +260,61 @@ const cardDeclines = {
 
   function resetPix() {
     pendingPixPaymentId = null;
+    pendingPixProvider = '';
+    caktoPixAmount = null;
     pixPollVersion += 1;
     $('pixResult').classList.add('hidden');
     $('pixActions').classList.remove('hidden');
     $('pixQr').removeAttribute('src');
     $('pixCode').value = '';
-    $('pixLink').removeAttribute('href');
+    $('pixExpiration').textContent = '';
     $('generatePix').disabled = false;
     $('generatePix').textContent = 'Gerar novo Pix';
   }
 
-  async function cancelPendingPix() {
-    if (!pendingPixPaymentId) return true;
-    const paymentId = pendingPixPaymentId;
-    setStatus('Cancelando o Pix pendente antes de trocar o pagamento…');
-    const response = await fetch('/api/cancel-payment', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ paymentId })
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || (!result.cancelled && !['cancelled', 'rejected', 'refunded'].includes(result.status))) {
-      throw new Error(result.error || 'Não foi possível cancelar o Pix pendente. Tente novamente.');
-    }
-    resetPix();
-    const saved = JSON.parse(sessionStorage.getItem(Storefront.PAYMENT) || '{}');
-    if (String(saved.paymentId || '') === paymentId) sessionStorage.removeItem(Storefront.PAYMENT);
-    return true;
-  }
-
   async function generatePix() {
     if (activeMethod !== 'pix' || pixGenerating || pendingPixPaymentId) return;
+    if (!selectedProduct?.caktoPixAvailable) {
+      setStatus('O Pix Cakto ainda não foi vinculado a este produto. Escolha cartão de crédito ou configure a oferta Cakto.', true);
+      return;
+    }
+    if (Storefront.shippingServiceFor(cart) === 'sedex' && Storefront.extrasFor(cart) > 0) {
+      setStatus('A oferta Pix Cakto está disponível com entrega padrão grátis. Para usar SEDEX, escolha cartão de crédito.', true);
+      return;
+    }
     pixGenerating = true;
     $('generatePix').disabled = true;
     $('generatePix').textContent = 'Gerando Pix…';
     try {
-      await postPayment({ payment_method_id: 'pix', payment_type_id: 'bank_transfer', installments: 1, payer: { email: customer.email, identification: { type: 'CPF', number: String(customer.tax || '').replace(/\D/g, '') } } });
+      if (!pixAttemptKey) pixAttemptKey = crypto.randomUUID();
+      const fingerprintKey = 'newboox_cakto_fingerprint';
+      let fingerprint = localStorage.getItem(fingerprintKey);
+      if (!fingerprint) {
+        fingerprint = `fp_${crypto.randomUUID()}`;
+        localStorage.setItem(fingerprintKey, fingerprint);
+      }
+      const payload = {
+        productId: selectedProduct.id,
+        quantity,
+        shippingService: Storefront.shippingServiceFor(cart),
+        customer: { ...customer, state: customer.district },
+        attribution: window.MetaPixel?.attribution?.() || Object.fromEntries(new URLSearchParams(location.search)),
+        fingerprint,
+        idempotencyKey: pixAttemptKey
+      };
+      const response = await fetch('/api/cakto/create-pix', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Idempotency-Key': pixAttemptKey },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Não foi possível gerar o Pix Cakto.');
+      if (!['pending', 'in_process', 'authorized'].includes(result.status) || !result.pix?.qr_code) {
+        throw new Error('A Cakto não retornou um código Pix válido. Confira a oferta e tente novamente.');
+      }
+      sessionStorage.setItem(Storefront.PAYMENT, JSON.stringify(result));
+      pixAttemptKey = '';
+      renderPix(result);
     } catch (error) {
       $('generatePix').disabled = false;
       $('generatePix').textContent = 'Tentar gerar Pix novamente';
@@ -330,17 +391,13 @@ const cardDeclines = {
   }
 
   async function selectMethod(method) {
-    if (pixCancelling) return;
     if (method !== 'pix' && pixGenerating) throw new Error('Aguarde alguns segundos enquanto o Pix é gerado. Depois você poderá trocar o pagamento.');
+    if (method === 'card' && !config.paymentEnabled) throw new Error('Cartão de crédito ainda não está configurado no Mercado Pago.');
+    if (method === 'pix' && !selectedProduct.caktoPixAvailable) throw new Error('Pix Cakto ainda não está configurado para este produto.');
+    if (pendingPixPaymentId && method !== 'pix') {
+      throw new Error('O Pix Cakto continua válido até expirar. Para evitar uma cobrança duplicada, conclua este Pix ou aguarde a expiração antes de escolher cartão.');
+    }
     if (method !== activeMethod) {
-      if (method !== 'pix' && pendingPixPaymentId) {
-        pixCancelling = true;
-        try {
-          await cancelPendingPix();
-        } finally {
-          pixCancelling = false;
-        }
-      }
       activeMethod = method;
       document.querySelectorAll('[data-method]').forEach(button => {
         const selected = button.dataset.method === method;
@@ -350,6 +407,7 @@ const cardDeclines = {
       document.querySelectorAll('[data-method-panel]').forEach(panel => panel.classList.toggle('hidden', panel.dataset.methodPanel !== method));
       renderSummary();
       setStatus('');
+      trackPaymentStart(method === 'pix' ? Storefront.totalsFor(cart).pixTotal : Storefront.totalFor(cart));
     }
     if (method === 'card') await renderCardBrick();
     if (method === 'pix') await generatePix();
@@ -357,9 +415,13 @@ const cardDeclines = {
 
   async function initialize() {
     config = await Storefront.loadConfig();
-    if (!config.paymentEnabled || !config.publicKey) throw new Error('Mercado Pago ainda não está ativo neste deploy.');
     selectedProduct = config.kits?.find(product => product.id === cart.id && product.available);
     if (!selectedProduct) throw new Error('Volte ao carrinho e escolha um produto disponível.');
+    const cardAvailable = Boolean(config.paymentEnabled && config.publicKey);
+    const pixAvailable = Boolean(selectedProduct.caktoPixAvailable);
+    $('cardMethodButton').hidden = !cardAvailable;
+    $('pixMethodButton').hidden = !pixAvailable;
+    if (!cardAvailable && !pixAvailable) throw new Error('Nenhuma forma de pagamento está configurada para este produto.');
     document.querySelectorAll('input[name="shippingService"]').forEach(input => {
       input.checked = input.value === Storefront.shippingServiceFor(cart);
       input.closest('.delivery-choice')?.classList.toggle('selected', input.checked);
@@ -400,22 +462,10 @@ const cardDeclines = {
     }
     $('copyPix').textContent = 'Código copiado';
   });
-  $('payWithMercadoPago').addEventListener('click', async () => {
-    if (activeMethod !== 'wallet') return;
-    try {
-      setStatus('Abrindo ambiente seguro do Mercado Pago…');
-      const response = await fetch('/api/mercadopago/preference', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quantity, productId: selectedProduct.id, shippingService: Storefront.shippingServiceFor(cart) }) });
-      const result = await response.json();
-      if (!response.ok || !result.initPoint) throw new Error(result.error || 'Não foi possível abrir o Mercado Pago.');
-      trackPaymentStart(result.amount ?? Storefront.totalFor(cart));
-      location.assign(result.initPoint);
-    } catch (error) { setStatus(error.message, true); }
-  });
-
   $('tax').addEventListener('input', event => { event.target.value = event.target.value.replace(/\D/g, '').slice(0, 11); });
   const zipField = $('zip');
   const zipFeedback = $('zipFeedback');
-  const zipFields = [['address', 'street'], ['city', 'city'], ['district', 'region']];
+  const zipFields = [['address', 'street'], ['neighborhood', 'neighborhood'], ['city', 'city'], ['district', 'region']];
   const autofilled = new Map();
   let lastZip = '';
   let zipLookup;
@@ -473,7 +523,7 @@ const cardDeclines = {
   }));
 
   const delivery = readDeliveryPreference();
-  const addressFields = new Set(['zip', 'address', 'number', 'complement', 'city', 'district']);
+  const addressFields = new Set(['zip', 'address', 'number', 'complement', 'neighborhood', 'city', 'district']);
   try {
     const saved = JSON.parse(localStorage.getItem(Storefront.CUSTOMER)) || {};
     const differentPostalCode = delivery && delivery.postalCode !== postalDigits(saved.zip);

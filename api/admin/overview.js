@@ -271,7 +271,7 @@ export default async function handler(request, response) {
     const integrations = {
       mercadoPago: Boolean(process.env.MP_ACCESS_TOKEN), webhook: Boolean(process.env.MP_WEBHOOK_SECRET),
       metaCapi: Boolean(process.env.META_PIXEL_ID && process.env.META_ACCESS_TOKEN),
-      metaPixelMatchesBrowser: Boolean(process.env.META_PIXEL_ID === '1806290673851071'),
+      metaPixelMatchesBrowser: Boolean(process.env.META_PIXEL_ID === '1513325974075745'),
       metaAds: currentCampaigns.connected, firstPartyFunnelStorage: currentFunnel.available, customerRecords: Boolean(process.env.ADMIN_DASHBOARD_TOKEN)
     };
     response.setHeader('Cache-Control', 'no-store');

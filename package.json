@@ -3,5 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "start": "node server.mjs", "check": "node --check server.mjs" }
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  }
 }

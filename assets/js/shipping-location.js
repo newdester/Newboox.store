@@ -52,5 +52,10 @@ export async function lookupPostalCode(postalCode, signal) {
   const data = await response.json();
   const destination = brazilianDestination(data.localidade, data.uf);
   if (data.erro || !destination) return null;
-  return { ...destination, postalCode, street: String(data.logradouro || '') };
+  return {
+    ...destination,
+    postalCode,
+    street: String(data.logradouro || ''),
+    neighborhood: String(data.bairro || '')
+  };
 }

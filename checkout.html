@@ -13,7 +13,7 @@
     <a class="bag" data-offer-route="/cart">Carrinho <span id="cartCount">0</span></a>
   </header>
   <main class="checkout-shell"><section class="checkout-main">
-    <div class="eyebrow"><a data-offer-route="/cart" id="backLink">Voltar ao carrinho</a><span id="secureLabel">Pagamento protegido pelo Mercado Pago</span></div>
+    <div class="eyebrow"><a data-offer-route="/cart" id="backLink">Voltar ao carrinho</a><span id="secureLabel">Pix Cakto · Cartão Mercado Pago</span></div>
     <aside class="webview-notice hidden" id="webviewNotice" role="status"><strong>Você está no navegador do Instagram/Facebook.</strong><span>Esta loja funciona aqui. Se o formulário de pagamento não carregar, abra o menu ⋮ e selecione “Abrir no navegador” para concluir no Chrome ou Safari.</span></aside>
     <h1 id="pageTitle">Finalizar compra</h1>
     <ol class="checkout-progress" aria-label="Etapas da compra"><li class="active" data-progress="1"><span>1</span>Contato</li><li data-progress="2"><span>2</span>Endereço</li><li data-progress="3"><span>3</span>Entrega</li><li data-progress="4"><span>4</span>Pagamento</li></ol>
@@ -39,6 +39,7 @@
           <div class="field full"><label for="address" id="addressLabel">Endereço</label><input id="address" name="address" required autocomplete="street-address"></div>
           <div class="field"><label for="number" id="numberLabel">Número</label><input id="number" name="number" required></div>
           <div class="field"><label for="complement" id="complementLabel">Complemento (opcional)</label><input id="complement" name="complement"></div>
+          <div class="field"><label for="neighborhood" id="neighborhoodLabel">Bairro</label><input id="neighborhood" name="neighborhood" required autocomplete="address-level3"></div>
           <div class="field"><label for="city" id="cityLabel">Cidade</label><input id="city" name="city" required autocomplete="address-level2"></div>
           <div class="field"><label for="district" id="districtLabel">Estado</label><input id="district" name="district" required autocomplete="address-level1"></div>
         </div>
@@ -49,20 +50,18 @@
         <label class="delivery-choice selected"><input type="radio" name="shippingService" value="standard" checked><span><b>Entrega padrão grátis</b><small id="standardDeliveryWindow">5 a 7 dias corridos</small></span><strong>GRÁTIS</strong></label>
         <label class="delivery-choice"><input type="radio" name="shippingService" value="sedex"><span><b>SEDEX</b><small>2 a 3 dias úteis · selecione para ver o valor</small></span><strong class="hidden" id="expressShippingPrice" aria-live="polite"></strong></label>
         <p class="field-feedback">O prazo começa após a confirmação do pagamento. Você poderá acompanhar o pedido pelo código de rastreio.</p>
-        <section class="assurance"><b id="assuranceTitle">Checkout seguro</b><p id="assuranceBody">Dados criptografados, pagamento processado pelo Mercado Pago e pedido rastreado.</p></section>
+        <section class="assurance"><b id="assuranceTitle">Checkout seguro</b><p id="assuranceBody">Pix processado pela Cakto ou cartão de crédito pelo Mercado Pago. Pedido rastreado.</p></section>
         <div class="step-actions"><button class="button button--secondary" type="button" data-back-step="2">Voltar</button><button class="button" id="continueButton" type="submit">Continuar para pagamento</button></div>
       </section>
       <div id="checkoutStatus" class="status" aria-live="polite"></div>
     </form>
     <section id="paymentArea" class="checkout-form hidden"><section class="checkout-section"><div class="section-heading"><h2 id="paymentTitle" tabindex="-1">Como você quer pagar?</h2><span id="protectedLabel">Segurança Mercado Pago</span></div>
       <div class="payment-method-tabs" role="group" aria-labelledby="paymentTitle">
-        <button type="button" data-method="wallet" aria-controls="walletPanel" aria-pressed="false">Saldo Mercado Pago</button>
-        <button type="button" data-method="pix" aria-controls="pixPanel" aria-pressed="false">Pix · 10% de desconto</button>
-        <button type="button" data-method="card" aria-controls="cardPanel" aria-pressed="false">Cartão de crédito</button>
+        <button type="button" id="pixMethodButton" data-method="pix" aria-controls="pixPanel" aria-pressed="false">Pix Cakto · 10% de desconto</button>
+        <button type="button" id="cardMethodButton" data-method="card" aria-controls="cardPanel" aria-pressed="false">Cartão de crédito</button>
       </div>
       <div id="cardPanel" data-method-panel="card" class="hidden"><div class="payment-intro"><strong><span data-payment-total>R$ 0,00</span> no cartão de crédito</strong><span>O Mercado Pago consulta as opções pelo cartão. Quando houver mais de uma, escolha as parcelas antes de pagar.</span></div><div id="cardPaymentBrick"></div></div>
-      <div id="pixPanel" data-method-panel="pix" class="hidden"><div class="payment-intro"><strong><span data-payment-total="pix">R$ 0,00</span> no Pix</strong><span>10% de desconto nos produtos. Use o QR Code ou o código Pix para pagar.</span></div><div id="pixActions"><button class="button" id="generatePix" type="button">Gerar novo Pix</button></div><div id="pixResult" class="pix-result hidden"><img id="pixQr" alt="QR Code Pix"><label for="pixCode">Pix copia e cola</label><textarea id="pixCode" readonly></textarea><button class="button button--secondary" id="copyPix" type="button">Copiar código Pix</button><a id="pixLink" target="_blank" rel="noopener">Abrir pagamento</a></div></div>
-      <div id="walletPanel" data-method-panel="wallet" class="hidden"><div class="payment-intro"><strong><span data-payment-total>R$ 0,00</span> com sua conta Mercado Pago</strong><span>Use saldo ou cartões salvos. A confirmação ocorre no ambiente seguro do Mercado Pago.</span></div><button class="button mp-wallet-button" id="payWithMercadoPago" type="button">Pagar com Mercado Pago</button></div>
+      <div id="pixPanel" data-method-panel="pix" class="hidden"><div class="payment-intro"><strong><span data-payment-total="pix">R$ 0,00</span> no Pix</strong><span>10% de desconto nos produtos. A cobrança é gerada pela Cakto após sua escolha.</span></div><div id="pixActions"><button class="button" id="generatePix" type="button">Gerar Pix com desconto</button></div><div id="pixResult" class="pix-result hidden"><img id="pixQr" alt="QR Code Pix"><label for="pixCode">Pix copia e cola</label><textarea id="pixCode" readonly></textarea><button class="button button--secondary" id="copyPix" type="button">Copiar código Pix</button><p class="field-feedback" id="pixExpiration" aria-live="polite"></p><p class="field-feedback">Este Pix continua válido até expirar. Para evitar uma segunda cobrança, conclua este código antes de iniciar outra forma de pagamento.</p></div></div>
       <div id="paymentStatus" class="status" aria-live="polite"></div>
     </section></section>
   </section><aside class="order-panel"><div class="order-panel__inner"><h2 id="summaryTitle">Resumo do pedido</h2><div id="checkoutItem"></div><div class="order-divider"></div><div class="summary-row"><span id="subtotalLabel">Produtos</span><strong id="productSubtotal">R$ 0,00</strong></div><div class="summary-row shipping"><span id="shippingLabel">Frete</span><strong id="checkoutShipping">Após o CEP</strong></div><div class="summary-row pix-summary hidden" id="checkoutPixDiscount"><span>Desconto Pix (10%)</span><strong id="checkoutPixDiscountValue"></strong></div><div class="summary-row summary-total"><span id="totalLabel">Total dos produtos</span><strong id="checkoutTotalBottom">R$ 0,00</strong></div><div class="summary-row pix-summary hidden" id="checkoutPixOffer"><span>Total no Pix (10% de desconto)</span><strong id="checkoutPixTotal"></strong></div><p class="currency-note" id="footerCurrency">Pagamento em BRL</p></div></aside>
@@ -84,9 +83,9 @@
           </ul>
         </nav>
         <div class="store-footer__payments">
-          <h2 class="store-footer__title">Pagamento processado por</h2>
-          <img class="store-footer__payment-logo" src="/assets/images/trust/mercado-pago.png" alt="Mercado Pago" width="1049" height="426" loading="lazy" decoding="async">
-          <p>Pix, cartão de crédito e saldo Mercado Pago</p>
+          <h2 class="store-footer__title">Provedores de pagamento</h2>
+          <img class="store-footer__payment-logo" src="/assets/images/trust/mercado-pago.png" alt="Cartão processado pelo Mercado Pago" width="1049" height="426" loading="lazy" decoding="async">
+          <p>Pix processado pela Cakto · cartão de crédito processado pelo Mercado Pago</p>
           <ul class="payment-brands" aria-label="Bandeiras de cartão processadas pelo Mercado Pago">
             <li><img src="/assets/images/trust/visa.png" alt="Visa" loading="lazy" decoding="async"></li>
             <li><img src="/assets/images/trust/mastercard.png" alt="Mastercard" loading="lazy" decoding="async"></li>
@@ -101,5 +100,5 @@
       <div class="store-footer__legal">© 2026 Newboox</div>
     </div>
   </footer>
-  <script>window.META_AUTO_PAGEVIEW=false;</script><script src="/assets/js/meta-pixel.js?v=20261122-funnel-capi"></script><script src="/assets/js/webview-support.js?v=20261120-webview"></script><script src="https://sdk.mercadopago.com/js/v2"></script><script src="assets/js/i18n.js?v=20261120-payment-flow"></script><script type="module" src="/assets/js/checkout-mercadopago.js?v=shipping-1"></script>
+  <script>window.META_AUTO_PAGEVIEW=false;</script><script src="/assets/js/meta-pixel.js?v=20261122-funnel-capi"></script><script src="/assets/js/webview-support.js?v=20261120-webview"></script><script src="https://sdk.mercadopago.com/js/v2"></script><script src="assets/js/i18n.js?v=20261211-cakto-pix"></script><script type="module" src="/assets/js/checkout-mercadopago.js?v=20261211-cakto-pix"></script>
 </body></html>

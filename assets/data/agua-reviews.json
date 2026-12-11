@@ -1,0 +1,2225 @@
+{
+  "source": "https://aquablastbrasil.com.br/",
+  "average": 4.9,
+  "showcaseVideos": [
+    {
+      "author": "elciobach722",
+      "date": "2026-09-14T11:23:00",
+      "alt": "Vídeo AquaBlast enviado por elciobach722, sem áudio",
+      "poster": "/assets/images/agua/reviews/cliente-elcio-poster.jpg",
+      "src": "/assets/videos/agua/cliente-elcio-sem-audio.mp4"
+    },
+    {
+      "author": "julianamenezes605",
+      "date": "2026-09-18T19:36:00",
+      "alt": "Vídeo AquaBlast enviado por julianamenezes605, sem áudio",
+      "poster": "/assets/images/agua/reviews/cliente-juliana-poster.jpg",
+      "src": "/assets/videos/agua/cliente-juliana-sem-audio.mp4"
+    },
+    {
+      "author": "mariamartin856",
+      "date": "2026-09-19T09:12:00",
+      "alt": "Vídeo AquaBlast enviado por mariamartin856, sem áudio",
+      "poster": "/assets/images/agua/reviews/cliente-mariana-poster.jpg",
+      "src": "/assets/videos/agua/cliente-mariana-sem-audio.mp4"
+    }
+  ],
+  "reviews": [
+    {
+      "rating": 5,
+      "comment": "Meu filho adorou, e o jato de água vai bem longe, valeu a pena",
+      "photos": [],
+      "author": "julianamenezes605",
+      "variant": "Preto",
+      "videos": [
+        {
+          "alt": "AquaBlast em uso no vídeo enviado por Juliana",
+          "poster": "/assets/images/agua/reviews/juliana-poster.webp",
+          "durationSeconds": 14,
+          "src": "/assets/videos/agua/juliana.mp4"
+        }
+      ],
+      "date": "2026-09-18T19:36:00",
+      "details": [
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito divertida, irei comprar mais",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/carlos-1.webp",
+          "alt": "Caixa do AquaBlast preto recebido por Carlos"
+        },
+        {
+          "src": "/assets/images/agua/reviews/carlos-2.webp",
+          "alt": "Carlos segurando o AquaBlast preto, visto de lado"
+        },
+        {
+          "src": "/assets/images/agua/reviews/carlos-3.webp",
+          "alt": "Detalhe superior do AquaBlast preto recebido por Carlos"
+        },
+        {
+          "src": "/assets/images/agua/reviews/carlos-4.webp",
+          "alt": "Vista frontal do AquaBlast preto com reservatório em tambor"
+        }
+      ],
+      "author": "carlos.dutra",
+      "variant": "Preto",
+      "videos": [],
+      "date": "2026-09-05T21:49:00",
+      "details": [
+        {
+          "value": "é a do anúncio",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "ótimo valor",
+          "label": "Custo-benefício:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pros meus filhos e elas amaram, brincaram bastante. produto muito bom para criança se divertir.",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/elcio-1.webp",
+          "alt": "Brinquedos de água azul e vermelho recebidos por elciobach722"
+        },
+        {
+          "src": "/assets/images/agua/reviews/elcio-2.webp",
+          "alt": "Detalhes dos brinquedos de água azul e vermelho, segurados juntos"
+        }
+      ],
+      "author": "elciobach722",
+      "variant": "",
+      "videos": [
+        {
+          "alt": "Brinquedo de água vermelho no vídeo enviado por elciobach722",
+          "poster": "/assets/images/agua/reviews/elcio-poster.webp",
+          "durationSeconds": 13,
+          "src": "/assets/videos/agua/elcio.mp4"
+        }
+      ],
+      "date": "2026-09-14T11:23:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/rayssa-1.webp",
+          "alt": "Lançador de água vermelho transparente recebido por rayssachrystine728, segurado na mão"
+        }
+      ],
+      "author": "rayssachrystine728",
+      "variant": "Vermelho",
+      "videos": [],
+      "date": "2026-09-24T11:03:00",
+      "details": [
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "sim",
+          "label": "Segurança:"
+        },
+        {
+          "value": "otimo",
+          "label": "Custo-benefício:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Ameiii 😍 podem comprar ! Entrega muito rápida",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/mariana-foto.webp",
+          "alt": "AquaBlast preto recebido por Mariana, segurado em uma área externa"
+        }
+      ],
+      "author": "mariamartin856",
+      "variant": "Preto",
+      "videos": [
+        {
+          "alt": "AquaBlast em uso no vídeo enviado por Mariana",
+          "poster": "/assets/images/agua/reviews/mariana-poster.webp",
+          "durationSeconds": 7,
+          "src": "/assets/videos/agua/mariana.mp4"
+        }
+      ],
+      "date": "2026-09-19T09:12:00",
+      "details": [
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "simm",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito linda, meu filho amou",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/io-1.webp",
+          "alt": "Carregador e bateria do lançador, foto enviada por i*****o"
+        }
+      ],
+      "author": "i*****o",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-09-22T20:01:00",
+      "details": [
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Chegou rápido, meu filho amou fácil de montar.",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/rosilene-1.webp",
+          "alt": "Criança segurando o lançador de água na porta de casa, foto de rosilenesoares248"
+        }
+      ],
+      "author": "rosilenesoares248",
+      "variant": "Preto",
+      "videos": [
+        {
+          "alt": "Lançador de água preto na janela, no vídeo enviado por rosilenesoares248",
+          "poster": "/assets/images/agua/reviews/rosilene-poster.webp",
+          "durationSeconds": 5,
+          "src": "/assets/videos/agua/rosilene.mp4"
+        }
+      ],
+      "date": "2026-09-27T10:18:00",
+      "details": [
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "perfeito",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/wa2bv-1.webp",
+          "alt": "Lançador de água azul recebido por wa2bv0ifzb, segurado em frente a plantas"
+        }
+      ],
+      "author": "wa2bv0ifzb",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-09-23T12:21:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "Parecido com anúncio, vai a uma distância de uns 4 metros chegou rápido demais a encomenda parabéns. a única coisa é que venho sem Manual e meu sobrinho acabou desmontando tudo sem presizaão para por a bateria que( fica na tala da empunhada e ele não sabia pois não tinha manual ) e acabou quebrando pois esqueceu um parafuso e forçou. Colei pra ele e resolveu. Mas ficarem atento pra mandar o manual conforme descrição. No mais funciona bem.",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/g6-2.webp",
+          "alt": "Lançador de água azul transparente segurado por g*****6, visto de cima"
+        },
+        {
+          "src": "/assets/images/agua/reviews/g6-3.webp",
+          "alt": "Lançador de água azul transparente visto de frente, foto de g*****6"
+        }
+      ],
+      "author": "g*****6",
+      "variant": "Cor Sortido",
+      "videos": [
+        {
+          "alt": "Lançador de água azul disparando no gramado, no vídeo enviado por g*****6",
+          "poster": "/assets/images/agua/reviews/g6-poster.webp",
+          "durationSeconds": 13,
+          "src": "/assets/videos/agua/g6.mp4"
+        }
+      ],
+      "date": "2026-09-02T11:26:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "Meu filho amou o brinquedo, super compensa e é bem forte",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/cleidiane-1.webp",
+          "alt": "Lançador de água azul com reservatório transparente, segurado por cleidianesilva643"
+        },
+        {
+          "src": "/assets/images/agua/reviews/cleidiane-2.webp",
+          "alt": "Lançador de água azul visto de cima, foto de cleidianesilva643"
+        }
+      ],
+      "author": "cleidianesilva643",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-10-16T19:40:00",
+      "details": [
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "vale a pena",
+          "label": "Custo-benefício:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [],
+      "author": "vn1sanches",
+      "variant": "Azul",
+      "videos": [
+        {
+          "alt": "Lançador de água azul no banheiro, no vídeo enviado por vn1sanches",
+          "poster": "/assets/images/agua/reviews/vn1-poster.webp",
+          "durationSeconds": 11,
+          "src": "/assets/videos/agua/vn1.mp4"
+        }
+      ],
+      "date": "2026-10-08T21:39:00",
+      "details": [
+        {
+          "value": "muito top",
+          "label": "Funcionamento automático:"
+        },
+        {
+          "value": "longo",
+          "label": "Alcance do jato de água:"
+        },
+        {
+          "value": "nao testado ainda",
+          "label": "Bateria recarregável:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Recomendo a loja e o produto Entrega rápida",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/alberto-1.webp",
+          "alt": "Pacote do lançador recebido por albertoroufail, ainda fechado sobre a mesa"
+        }
+      ],
+      "author": "albertoroufail",
+      "variant": "Azul",
+      "videos": [],
+      "date": "2026-10-14T18:54:00",
+      "details": [
+        {
+          "value": "atendeu a felicidade do neto",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "idêntico ao mostrado",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "fácil de brincar",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [],
+      "author": "luanazambommiranda",
+      "variant": "Preto",
+      "videos": [
+        {
+          "alt": "Lançador de água preto na cozinha, no vídeo enviado por luanazambommiranda",
+          "poster": "/assets/images/agua/reviews/luana-poster.webp",
+          "durationSeconds": 12,
+          "src": "/assets/videos/agua/luana.mp4"
+        }
+      ],
+      "date": "2026-09-26T15:02:00",
+      "details": [
+        {
+          "value": "ótimo",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Gostei muito do brinquedo, achei bem prático!!",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/r1-1.webp",
+          "alt": "Lançador de água preto transparente segurado por r*****1, visto de lado"
+        },
+        {
+          "src": "/assets/images/agua/reviews/r1-2.webp",
+          "alt": "Lançador de água preto visto de frente, foto de r*****1"
+        },
+        {
+          "src": "/assets/images/agua/reviews/r1-3.webp",
+          "alt": "Detalhe do bocal laranja do lançador preto, foto de r*****1"
+        }
+      ],
+      "author": "r*****1",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-10-13T11:10:00",
+      "details": [
+        {
+          "value": "Muito bom!",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 4,
+      "comment": "Só não pode deixar passar do tempo porque vicia a bateria e não dura muito tempo. Não sei se foi meu filho, mas a bateria já não está mais funcionando.",
+      "photos": [],
+      "author": "cvgod75",
+      "variant": "Vermelho",
+      "videos": [
+        {
+          "alt": "Lançador de água vermelho no vídeo enviado por cvgod75",
+          "poster": "/assets/images/agua/reviews/cvgod-poster.webp",
+          "durationSeconds": 12,
+          "src": "/assets/videos/agua/cvgod.mp4"
+        }
+      ],
+      "date": "2026-10-04T23:55:00",
+      "details": [
+        {
+          "value": "o brinquedo funcionou bem",
+          "label": "Funcionamento automático:"
+        },
+        {
+          "value": "alcance da água muito bom",
+          "label": "Alcance do jato de água:"
+        },
+        {
+          "value": "A bateria até que carregou bem",
+          "label": "Bateria recarregável:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/kaio-1.webp",
+          "alt": "Lançador de água azul ainda no plástico-bolha, com bateria e cabo, foto de kaioman965"
+        }
+      ],
+      "author": "kaioman965",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-10-14T13:15:00",
+      "details": [
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "segurança boa pras crianças",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [],
+      "author": "7o_vjd7fmv",
+      "variant": "Cor Sortido",
+      "videos": [
+        {
+          "alt": "Lançador de água azul e peças sobre a mesa, no vídeo enviado por 7o_vjd7fmv",
+          "poster": "/assets/images/agua/reviews/vjd7-poster.webp",
+          "durationSeconds": 14,
+          "src": "/assets/videos/agua/vjd7.mp4"
+        }
+      ],
+      "date": "2026-09-06T12:03:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "Produto bom ! Meu filho adorou!",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/bethania-1.webp",
+          "alt": "Lançador de água azul transparente segurado por bethaniacmartins"
+        }
+      ],
+      "author": "bethaniacmartins",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-10-13T22:37:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "O produto é muito bom Meu filho amou Recomendo",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/ruth-1.webp",
+          "alt": "Dois lançadores de água, azul e preto, sobre o sofá, foto de ruthherculanodeoliveira"
+        },
+        {
+          "src": "/assets/images/agua/reviews/ruth-2.webp",
+          "alt": "Lançadores azul e preto lado a lado, foto de ruthherculanodeoliveira"
+        },
+        {
+          "src": "/assets/images/agua/reviews/ruth-3.webp",
+          "alt": "Lançadores azul e preto vistos de perto, foto de ruthherculanodeoliveira"
+        },
+        {
+          "src": "/assets/images/agua/reviews/ruth-4.webp",
+          "alt": "Lançador de água azul segurado na mão, foto de ruthherculanodeoliveira"
+        }
+      ],
+      "author": "ruthherculanodeoliveira",
+      "variant": "Preto, Azul",
+      "videos": [
+        {
+          "alt": "Lançador de água azul com a luz do bocal acesa, no vídeo enviado por ruthherculanodeoliveira",
+          "poster": "/assets/images/agua/reviews/ruth-poster.webp",
+          "durationSeconds": 7,
+          "src": "/assets/videos/agua/ruth.mp4"
+        }
+      ],
+      "date": "2026-10-16T14:47:00",
+      "details": [
+        {
+          "value": "bom",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "bom",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bombas",
+          "label": "Custo-benefício:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/bdv-1.webp",
+          "alt": "Lançador de água azul transparente segurado por 2bdv2zy3mt"
+        }
+      ],
+      "author": "2bdv2zy3mt",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-10-12T08:46:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [],
+      "author": "andersonmedrado07",
+      "variant": "Cor Sortido",
+      "videos": [
+        {
+          "alt": "Lançador de água preto com a luz acesa, no vídeo enviado por andersonmedrado07",
+          "poster": "/assets/images/agua/reviews/anderson-poster.webp",
+          "durationSeconds": 7,
+          "src": "/assets/videos/agua/anderson.mp4"
+        }
+      ],
+      "date": "2026-10-13T19:50:00",
+      "details": [
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sempre",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Veio muito bem embalada e muito rápido meu filho amou muito obrigado ao vendedor",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/s20t-1.webp",
+          "alt": "Lançador de água preto transparente sobre a mesa, foto de s20tfr_60k"
+        },
+        {
+          "src": "/assets/images/agua/reviews/s20t-2.webp",
+          "alt": "Lançador de água preto visto de cima sobre a toalha de mesa, foto de s20tfr_60k"
+        }
+      ],
+      "author": "s20tfr_60k",
+      "variant": "Preto",
+      "videos": [],
+      "date": "2026-10-11T11:01:00",
+      "details": [
+        {
+          "value": "sim",
+          "label": "Segurança:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Arma da hora as crianças amaram",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/jeferson-1.webp",
+          "alt": "Lançador de água preto segurado no quintal molhado, foto de jefersoncarlosmouraferre108"
+        },
+        {
+          "src": "/assets/images/agua/reviews/jeferson-2.webp",
+          "alt": "Lançador de água preto em uso no quintal, foto de jefersoncarlosmouraferre108"
+        },
+        {
+          "src": "/assets/images/agua/reviews/jeferson-3.webp",
+          "alt": "Lançador de água preto visto de lado, foto de jefersoncarlosmouraferre108"
+        },
+        {
+          "src": "/assets/images/agua/reviews/jeferson-4.webp",
+          "alt": "Lançador de água preto com a luz do bocal acesa, foto de jefersoncarlosmouraferre108"
+        },
+        {
+          "src": "/assets/images/agua/reviews/jeferson-5.webp",
+          "alt": "Lançador de água preto sobre a bancada, foto de jefersoncarlosmouraferre108"
+        }
+      ],
+      "author": "jefersoncarlosmouraferre108",
+      "variant": "Cor Sortido",
+      "videos": [
+        {
+          "alt": "Lançador de água preto no jardim, no vídeo enviado por jefersoncarlosmouraferre108",
+          "poster": "/assets/images/agua/reviews/jeferson-poster.webp",
+          "durationSeconds": 9,
+          "src": "/assets/videos/agua/jeferson.mp4"
+        }
+      ],
+      "date": "2026-10-16T21:50:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "Funciona perfeitamente",
+      "photos": [
+        {
+          "src": "/assets/images/agua/reviews/everton-1.webp",
+          "alt": "Lançador de água preto transparente segurado por everton897"
+        }
+      ],
+      "author": "everton897",
+      "variant": "Cor Sortido",
+      "videos": [],
+      "date": "2026-10-16T15:03:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [],
+      "author": "igor22022003",
+      "variant": "Vermelho, Preto",
+      "videos": [],
+      "date": "2026-09-14T12:40:00",
+      "details": [
+        {
+          "value": "o benefício desse brinquedo foi de comprar para me divertir com a minha namorada final de semana em piscina em lazer em tudo Eu realmente gostei do Design",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "o produto viu tudo certo a diferença que veio errado só a cor mas fora isso aproveite o seu brinquedo é legal demais e as crianças ficam pedindo o tempo todo que querer brincar. chega no prazo certo e sem defeitos. nota 1000!",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei para dar de presente meu neto ele super amou é igualzinho ao anúncio",
+      "photos": [],
+      "author": "r*****2",
+      "variant": "Preto",
+      "videos": [],
+      "date": "2026-09-17T14:39:00",
+      "details": [
+        {
+          "value": "seguro",
+          "label": "Segurança:"
+        },
+        {
+          "value": "igualzinho ao anúncio",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pros meus filhos e eles amaram, ficaram brincando bastante. brinquedo muito divertido",
+      "photos": [],
+      "author": "mae_do_lucas87",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-18T14:32:00",
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu sobrinho amou 😍 dei de presente e ele já quis brincar na mesma hora",
+      "photos": [],
+      "author": "carla.souza_22",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-16T09:47:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 4,
+      "comment": "Gostei bastante, só achei a embalagem um pouco simples, mas o brinquedo é fantástico pra dar de presente",
+      "photos": [],
+      "author": "rafaelpb_91",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-14T18:05:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pro meu filho de presente e ele gostou demais, valeu muito a pena",
+      "photos": [],
+      "author": "julianamartins_",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-12T11:26:00",
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Produto muito legal, meus dois filhos ficaram brincando juntos um tempão 😂",
+      "photos": [],
+      "author": "biaoliveira77",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-10T20:14:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 4,
+      "comment": "Achei o plástico um pouco mais leve do que imaginava, mas funciona muito bem e as crianças adoraram",
+      "photos": [],
+      "author": "marcos.viana83",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-08T16:51:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu neto amou 🥰 foi presente e fez o maior sucesso",
+      "photos": [],
+      "author": "dani_lima29",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-06T10:38:00",
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pros meus filhos e eles ficaram doidos quando viram kkk muito divertido",
+      "photos": [],
+      "author": "tatiaraujo_13",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-03T19:22:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 4,
+      "comment": "Gostei muito, só achei que podia vir numa caixa mais bonita pra presente, mas o brinquedo é ótimo",
+      "photos": [],
+      "author": "pauloferreira_92",
+      "variant": "",
+      "videos": [],
+      "date": "2026-09-01T13:09:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu sobrinho gostou demais, ficou brincando com os primos e todo mundo queria usar 😂",
+      "photos": [],
+      "author": "rosana.melo_",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-30T08:54:00",
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito bom, veio igual ao anúncio e meu filho gostou bastante",
+      "photos": [],
+      "author": "alinecastro44",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-27T17:41:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 4,
+      "comment": "Podia ter uma instrução mais explicadinha, mas depois que pega o jeito é muito fácil e divertido",
+      "photos": [],
+      "author": "junior.santos81",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-25T12:18:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pro meu afilhado e ele amou 😍 ótimo brinquedo pra dar de presente",
+      "photos": [],
+      "author": "vanessapb_26",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-22T21:03:00",
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "As crianças aqui em casa gostaram muito, ficaram brincando a tarde toda",
+      "photos": [],
+      "author": "fabiana_rocha7",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-19T15:37:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 4,
+      "comment": "Achei ele um pouco maior do que eu imaginava, mas ficou até melhor pra brincar. meu filho amou",
+      "photos": [],
+      "author": "renatocosta_88",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-16T10:12:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu filho pediu um desses e quando ganhou ficou muito feliz, realmente é bem divertido",
+      "photos": [],
+      "author": "pri_medeiros23",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-12T18:46:00",
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei de presente pro meu sobrinho e acertei demais kkk ele amou",
+      "photos": [],
+      "author": "lucianaalves_5",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-09T09:28:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 4,
+      "comment": "A cor é um pouquinho diferente do que aparece na foto, mas é bonito e funciona super bem",
+      "photos": [],
+      "author": "andrebarbosa_90",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-05T14:57:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu neto adorou o presente, brincou bastante e já chamou os amigos pra brincar também 😂",
+      "photos": [],
+      "author": "kellyribeiro_31",
+      "variant": "",
+      "videos": [],
+      "date": "2026-08-02T20:33:00",
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Gostei muito da compra, as crianças amaram e é um brinquedo muito legal pra presentear",
+      "photos": [],
+      "author": "vovo_neide62",
+      "variant": "",
+      "videos": [],
+      "date": "2026-07-29T11:44:00",
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pros meus filhos e eles amaram, ficaram brincando juntos um tempão kkk",
+      "photos": [],
+      "author": "mae_do_lucas87",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu filho adorou 😍",
+      "photos": [],
+      "author": "carlinha_souza22",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Foi presente de aniversário e ele gostou demais. mal abriu e já queria testar kkk",
+      "photos": [],
+      "author": "pai_do_gabriel91",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito legal, meu sobrinho amou o presente",
+      "photos": [],
+      "author": "ju_martins88",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Aqui em casa fez sucesso. comprei pensando no meu filho mas até os primos ficaram querendo brincar 😂",
+      "photos": [],
+      "author": "aline.mae",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Brinquedo top, valeu a pena",
+      "photos": [],
+      "author": "brunoribeiro_",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Dei pro meu neto e ele ficou muito feliz, passou a tarde toda brincando",
+      "photos": [],
+      "author": "vovo_celia63",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meus meninos gostaram muito. achei bonito também",
+      "photos": [],
+      "author": "prioliveira29",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei dois pra não ter briga aqui em casa kkkkk acertamos, os dois ficaram brincando juntos",
+      "photos": [],
+      "author": "marcos_pai82",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu sobrinho amou demais",
+      "photos": [],
+      "author": "tatiana_lima7",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Eu tava procurando alguma coisa diferente pra dar de presente e gostei bastante. meu filho ficou super animado quando viu",
+      "photos": [],
+      "author": "vanessa.silva44",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito divertido, recomendo",
+      "photos": [],
+      "author": "pai_do_arthur25",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Foi presente pro meu afilhado, ele abriu e já saiu correndo pra brincar 😂",
+      "photos": [],
+      "author": "luciana_medeiros",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Gostei muito e meu filho mais ainda",
+      "photos": [],
+      "author": "denise.rocha81",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Produto bacana demais. meus dois filhos ficaram brincando e inventando competição entre eles kkkk",
+      "photos": [],
+      "author": "juniorpb_90",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Ela amou 😍 foi um dos presentes que mais gostou",
+      "photos": [],
+      "author": "mamae_da_livia",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Bem melhor do que eu esperava, criança se diverte muito com isso",
+      "photos": [],
+      "author": "fabio.costa77",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu filho viu e ficou doido kkk adorou",
+      "photos": [],
+      "author": "rose_mae3",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pra dar de presente pro meu sobrinho e acertei demais. ele ficou brincando com o irmão e os dois gostaram bastante",
+      "photos": [],
+      "author": "andrea_melo31",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito bom mesmo 👏",
+      "photos": [],
+      "author": "leandro.santos85",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu filho tinha visto um parecido e queria muito. quando ganhou ficou super feliz",
+      "photos": [],
+      "author": "bia_mae_do_pedro",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "As crianças daqui gostaram demais, principalmente quando começaram a brincar todo mundo junto",
+      "photos": [],
+      "author": "fernandaoliveira_",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Aprovado pelo meu filho kkk",
+      "photos": [],
+      "author": "rodrigo_pai92",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu netinho ficou encantado, muito bom pra dar de presente",
+      "photos": [],
+      "author": "vovo_marlene58",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Gostei muito da compra. é daqueles brinquedos que a criança abre e já quer brincar na hora",
+      "photos": [],
+      "author": "camila.araujo26",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Miguel adorou, não largou mais 😂",
+      "photos": [],
+      "author": "pai_do_miguel33",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei pros meus dois meninos e valeu cada centavo, eles brincaram muito",
+      "photos": [],
+      "author": "suellen_mae",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "É bem divertido, meu sobrinho gostou bastante",
+      "photos": [],
+      "author": "danilo.ramos89",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Achei uma ótima opção de presente. não é aquele brinquedo que a criança olha e deixa de lado, aqui brincaram bastante",
+      "photos": [],
+      "author": "nayara_martins",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu filho ficou feliz demais quando ganhou",
+      "photos": [],
+      "author": "lucas_pai_84",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Foi presente pro meu afilhado e fez o maior sucesso ❤️",
+      "photos": [],
+      "author": "debora.silva19",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Gostei, principalmente pq dá pra brincar junto. eu mesmo fiquei brincando com meu filho kkkkk",
+      "photos": [],
+      "author": "thiagopb_86",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu filho e meu sobrinho amaram, foi diversão a tarde inteira",
+      "photos": [],
+      "author": "elaine_mae2",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito bonito e divertido",
+      "photos": [],
+      "author": "renata.castro71",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Davi ficou maluco quando abriu o presente kkkk valeu muito a pena",
+      "photos": [],
+      "author": "pai_do_davi90",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei sem saber se meu sobrinho ia gostar e no fim ele amou, ficou brincando muito",
+      "photos": [],
+      "author": "joana_medeiros28",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Meu neto adorou o presente 🥰",
+      "photos": [],
+      "author": "vovo_rita61",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Aqui em casa agradou todo mundo. meu filho chamou até o pai pra brincar junto 😂",
+      "photos": [],
+      "author": "mariana.pereira34",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Brinquedo muito legal pra criança, meu filho curtiu demais",
+      "photos": [],
+      "author": "ricardo_pai79",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "ótimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Comprei de presente e foi uma escolha muito boa. meu filho abriu, ficou super animado e já chamou os primos pra brincar junto. eles se divertiram demais.",
+      "photos": [],
+      "author": "paulinha_mae25",
+      "variant": "",
+      "videos": [],
+      "date": null,
+      "details": [
+        {
+          "value": "muito boa",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito bom",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Entrega rápida bem embalado Testei e funciona",
+      "photos": [],
+      "author": "adribehl",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-09-23T15:10:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "Muito legal, diversão garantida aqui em casa.",
+      "photos": [],
+      "author": "valentstore03",
+      "variant": "Azul, Preto",
+      "videos": [],
+      "date": "2026-10-09T20:56:00",
+      "details": []
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [],
+      "author": "eimedossantos",
+      "variant": "Preto",
+      "videos": [],
+      "date": "2026-10-16T16:52:00",
+      "details": [
+        {
+          "value": "chegou bem, na embalagem inteira",
+          "label": "Segurança:"
+        },
+        {
+          "value": "muito parecido com anúncio, ainda bem q o barulho não é tão alto, muito boa pras crianças se divertir",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Parece ser bom, eu testei.. a caixa veio bem rasurada mas tudo estava na embalagem correto",
+      "photos": [],
+      "author": "karol_nascimento0718",
+      "variant": "Preto",
+      "videos": [],
+      "date": "2026-10-15T22:11:00",
+      "details": [
+        {
+          "value": "sim parecido com o anúncio",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "",
+      "photos": [],
+      "author": "nildoasantos100",
+      "variant": "COR SORTIDA",
+      "videos": [],
+      "date": "2026-10-13T22:13:00",
+      "details": [
+        {
+          "value": "sim , veio em perfeitas condições!!! já testamos e aprovamos !!!! muito obrigado",
+          "label": "Parecido com anúncio:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Muito bonita Custo ótimo Amamos Chegou muito rápido",
+      "photos": [],
+      "author": "pachecocarvalho120530._",
+      "variant": "Cor Sortido",
+      "videos": [],
+      "date": "2026-09-29T14:55:00",
+      "details": [
+        {
+          "value": "otimo",
+          "label": "Custo-benefício:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "otima",
+          "label": "Segurança:"
+        }
+      ]
+    },
+    {
+      "rating": 5,
+      "comment": "Ah ela é muito fácil de usar,dura bastante a bateria, saí bastante jato de água e vale super a pena as crianças se divertiram muito",
+      "photos": [],
+      "author": "jana0212",
+      "variant": "Azul",
+      "videos": [],
+      "date": "2026-09-28T01:12:00",
+      "details": [
+        {
+          "value": "é segura",
+          "label": "Segurança:"
+        },
+        {
+          "value": "sim",
+          "label": "Parecido com anúncio:"
+        },
+        {
+          "value": "vale a pena",
+          "label": "Custo-benefício:"
+        }
+      ]
+    }
+  ],
+  "count": 93
+}

@@ -1,9 +1,74 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import { caktoOfferIdFor, caktoWebhookSecret } from '../_lib/cakto.js';
 import { rateLimit, sendRateHeaders } from '../_lib/rate-limit.js';
+import { sendMetaPurchase } from '../_lib/meta-capi.js';
 
-const digest = value => createHash('sha256').update(value, 'utf8').digest();
+const header = (request, name) => String(request.headers?.[name.toLowerCase()] || '');
+const sameSecret = (left, right) => {
+  const a = Buffer.from(String(left || ''), 'utf8');
+  const b = Buffer.from(String(right || ''), 'utf8');
+  return a.length === b.length && a.length > 0 && timingSafeEqual(a, b);
+};
 
-export default function handler(request, response) {
+function rawBodyFor(request) {
+  if (Buffer.isBuffer(request.rawBody)) return request.rawBody;
+  if (typeof request.rawBody === 'string') return Buffer.from(request.rawBody, 'utf8');
+  if (Buffer.isBuffer(request.body)) return request.body;
+  if (typeof request.body === 'string') return Buffer.from(request.body, 'utf8');
+  return null;
+}
+
+function signatureIsValid(rawBody, timestamp, signature, secret) {
+  const timestampNumber = Number(timestamp);
+  if (!rawBody || !Number.isInteger(timestampNumber) || Math.abs(Date.now() / 1000 - timestampNumber) > 300) return false;
+  const received = String(signature).split(',').map(value => value.trim()).find(value => value.startsWith('v1='));
+  if (!received) return false;
+  const expected = `v1=${createHmac('sha256', secret).update(`${timestamp}.`).update(rawBody).digest('hex')}`;
+  return sameSecret(received, expected);
+}
+
+function orderRecords(data) {
+  if (Array.isArray(data)) return data.filter(item => item && typeof item === 'object');
+  return data && typeof data === 'object' ? [data] : [];
+}
+
+function asMetaPayment(order) {
+  const customer = order.customer || {};
+  const address = order.address || {};
+  const nameParts = String(customer.name || '').trim().split(/\s+/).filter(Boolean);
+  const amount = Number(order.amount);
+  const baseAmount = Number(order.baseAmount);
+  const unitPrice = Number(order.offer?.price) || 59.91;
+  const quantity = Math.max(1, Math.min(20, Number(order.quantity) || Math.round((baseAmount || amount) / unitPrice) || 1));
+  const baseUrl = String(process.env.PUBLIC_BASE_URL || 'https://newboox.store').replace(/\/$/, '');
+  return {
+    id: String(order.id),
+    metaEventId: `cakto_order_${order.id}`,
+    status: order.status === 'paid' ? 'approved' : String(order.status || ''),
+    transaction_amount: Number.isFinite(amount) ? amount : 0,
+    currency_id: String(order.currency || 'BRL'),
+    date_approved: order.paidAt || order.createdAt || '',
+    external_reference: `cakto:${order.id}`,
+    payer: { email: String(customer.email || '') },
+    metadata: {
+      product_id: 'aquablast-unit',
+      quantity,
+      customer_email: String(customer.email || ''),
+      customer_phone: String(customer.phone || '').replace(/\D/g, '').slice(0, 15),
+      customer_first_name: nameParts[0] || '',
+      customer_last_name: nameParts.slice(1).join(' ').slice(0, 80),
+      customer_city: String(address.city || ''),
+      customer_state: String(address.state || ''),
+      customer_zip: String(address.zipcode || '').replace(/\D/g, '').slice(0, 8),
+      meta_fbp: String(order.fbp || ''),
+      meta_fbc: String(order.fbc || ''),
+      meta_source_url: `${baseUrl}/agua`
+    }
+  };
+}
+
+export default async function handler(request, response) {
+  response.setHeader('Cache-Control', 'no-store');
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST');
     return response.status(405).json({ error: 'Método não permitido.' });
@@ -13,32 +78,54 @@ export default function handler(request, response) {
   sendRateHeaders(response, quota);
   if (!quota.allowed) return response.status(429).json({ error: 'Limite de notificações excedido.' });
 
-  const configuredSecret = process.env.CAKTO_WEBHOOK_SECRET;
-  if (!configuredSecret) return response.status(503).json({ error: 'Webhook da Cakto sem segredo configurado.' });
+  const secret = caktoWebhookSecret();
+  if (!secret) return response.status(503).json({ error: 'Webhook da Cakto sem segredo configurado.' });
 
+  const rawBody = rawBodyFor(request);
   let payload = request.body;
-  if (typeof payload === 'string' || Buffer.isBuffer(payload)) {
+  if (Buffer.isBuffer(payload) || typeof payload === 'string') {
     try {
       payload = JSON.parse(payload.toString());
     } catch {
       return response.status(400).json({ error: 'Corpo inválido.' });
     }
   }
+  if (!payload || typeof payload !== 'object') return response.status(400).json({ error: 'Notificação da Cakto inválida.' });
 
-  if (typeof payload?.secret !== 'string' ||
-      !timingSafeEqual(digest(configuredSecret), digest(payload.secret))) {
-    return response.status(401).json({ error: 'Segredo de webhook inválido.' });
+  const timestamp = header(request, 'x-cakto-timestamp');
+  const signature = header(request, 'x-cakto-signature');
+  const valid = timestamp || signature
+    ? signatureIsValid(rawBody, timestamp, signature, secret)
+    : sameSecret(payload.secret, secret);
+  if (!valid) return response.status(401).json({ error: 'Assinatura ou segredo de webhook inválido.' });
+
+  const event = String(payload.event || '');
+  const records = orderRecords(payload.data);
+  if (!/^[a-z0-9_]{1,64}$/.test(event) || !records.length) {
+    return response.status(400).json({ error: 'Notificação da Cakto inválida.' });
   }
 
-  const { event, data } = payload;
-  if (typeof event !== 'string' || !/^[a-z0-9_]{1,64}$/.test(event) ||
-      !data || typeof data !== 'object') {
-    return response.status(400).json({ error: 'Notificação da Cakto inválida.' });
+  const configuredOfferId = caktoOfferIdFor({ caktoOfferKey: 'AQUABLAST' });
+  if (event === 'purchase_approved' && configuredOfferId) {
+    for (const order of records) {
+      if (order.status !== 'paid' || String(order.offer?.id || '') !== configuredOfferId || !order.id) continue;
+      const result = await sendMetaPurchase(asMetaPayment(order));
+      if (!result.sent) {
+        console.error('Cakto purchase accepted but Meta CAPI did not confirm', {
+          eventId: result.eventId,
+          status: result.status,
+          reason: result.reason,
+          error: result.error,
+          fbtraceId: result.fbtraceId
+        });
+      }
+    }
   }
 
   console.info('Notificação Cakto recebida', {
     event,
-    orderCount: Array.isArray(data) ? data.length : Number(Boolean(data.id)),
+    orderCount: records.length,
+    purchaseEvent: event === 'purchase_approved'
   });
   return response.status(200).json({ received: true });
 }

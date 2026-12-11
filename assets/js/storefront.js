@@ -132,7 +132,7 @@ export const Storefront = (() => {
     set('#shippingFree', 'GRÁTIS');
     set('#total', brl(subtotal));
     set('#cartPixTotal', brl(pixTotal));
-    document.querySelector('#cartPixOffer')?.classList.remove('hidden');
+    document.querySelector('#cartPixOffer')?.classList.toggle('hidden', !kit.caktoPixAvailable);
     set('#chargedNote', 'Previsão de 5 a 7 dias corridos após a confirmação do pagamento. SEDEX disponível no checkout.');
     root.querySelector('[data-remove]')?.addEventListener('click', () => {
       clearCart();
@@ -160,10 +160,13 @@ export const Storefront = (() => {
       payment = JSON.parse(saved);
     } catch {}
     if (gatewayId && String(payment?.paymentId) !== gatewayId) payment = null;
-    const returnedId = gatewayId || payment?.paymentId;
-    if (returnedId && /^\d+$/.test(returnedId)) {
+    const returnedId = gatewayId || payment?.orderId || payment?.paymentId;
+    if (returnedId && (payment?.provider === 'cakto' || /^\d+$/.test(returnedId))) {
       try {
-        const response = await fetch(`/api/payment-status?paymentId=${encodeURIComponent(returnedId)}`, { cache: 'no-store' });
+        const statusUrl = payment?.provider === 'cakto'
+          ? `/api/cakto/status?orderId=${encodeURIComponent(returnedId)}`
+          : `/api/payment-status?paymentId=${encodeURIComponent(returnedId)}`;
+        const response = await fetch(statusUrl, { cache: 'no-store' });
         if (response.ok) payment = { ...(payment || {}), ...(await response.json()) };
       } catch {}
     }
@@ -172,15 +175,20 @@ export const Storefront = (() => {
     const copyNode = document.querySelector('#thanksCopy');
     if (status === 'approved' || status === 'paid') {
       if (title) title.textContent = 'Pagamento aprovado';
-      if (copyNode) copyNode.textContent = 'Obrigado! Seu pedido foi confirmado e seguirá pelos Correios.';
+      if (copyNode) copyNode.textContent = 'Obrigado! Seu pedido foi confirmado e seguirá para envio. Você receberá as atualizações no e-mail informado.';
       document.querySelector('#orderReference')?.replaceChildren(`Pedido ${payment?.orderId || ''} · Pagamento ${payment?.paymentId || returnedId || ''}`);
       const paymentId = payment?.paymentId || returnedId;
-      if (paymentId && getCart()) track('Purchase', getCart(), { value: Number(payment?.amount) || totalFor(getCart()), currency: 'BRL', order_id: payment?.orderId || '' }, `mp_payment_${paymentId}`);
+      const eventId = payment?.provider === 'cakto'
+        ? `cakto_order_${payment?.orderId || paymentId}`
+        : `mp_payment_${paymentId}`;
+      if (paymentId && getCart()) track('Purchase', getCart(), { value: Number(payment?.amount) || totalFor(getCart()), currency: 'BRL', order_id: payment?.orderId || '' }, eventId);
       if (paymentId) clearCart();
       return;
     }
     if (title) title.textContent = 'Pagamento em processamento';
-    if (copyNode) copyNode.textContent = 'Recebemos seu pedido. Assim que o Mercado Pago confirmar, enviaremos a confirmação por e-mail.';
+    if (copyNode) copyNode.textContent = payment?.provider === 'cakto'
+      ? 'Seu Pix foi criado. Assim que a Cakto confirmar o pagamento, enviaremos a confirmação por e-mail.'
+      : 'Recebemos seu pedido. Assim que o Mercado Pago confirmar, enviaremos a confirmação por e-mail.';
   };
 
   const track = (event, product, extra = {}, eventId) => {

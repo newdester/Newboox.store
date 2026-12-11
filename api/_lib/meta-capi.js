@@ -13,7 +13,7 @@ export async function sendMetaPurchase(payment) {
   if (payment.status !== 'approved') return { sent: false, reason: 'payment_not_approved' };
   const quantity = Math.max(1, Number(payment.metadata?.quantity) || 1);
   const value = Number(payment.transaction_amount);
-  const eventId = `mp_payment_${payment.id}`;
+  const eventId = String(payment.metaEventId || `mp_payment_${payment.id}`);
   const approvedAt = Date.parse(payment.date_approved || payment.date_created || '') || Date.now();
   const sourceUrl = String(payment.metadata?.meta_source_url || process.env.PUBLIC_BASE_URL || 'https://newboox.store/');
   const sourcePath = (() => { try { return new URL(sourceUrl).pathname || '/'; } catch { return '/'; } })();
@@ -56,7 +56,9 @@ export async function sendMetaPurchase(payment) {
       ...(payment.metadata?.meta_fbp ? { fbp: String(payment.metadata.meta_fbp) } : {}),
       ...(payment.metadata?.meta_fbc ? { fbc: String(payment.metadata.meta_fbc) } : {}),
       ...(payment.metadata?.meta_client_ip ? { client_ip_address: String(payment.metadata.meta_client_ip) } : {}),
-      client_user_agent: String(payment.metadata?.meta_client_user_agent || 'Newboox-MercadoPago-Webhook/1.0')
+      ...(payment.metadata?.meta_client_user_agent
+        ? { client_user_agent: String(payment.metadata.meta_client_user_agent).slice(0, 500) }
+        : {})
     },
     custom_data: {
       currency: String(payment.currency_id || 'BRL'),
