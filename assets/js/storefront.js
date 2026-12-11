@@ -1,5 +1,5 @@
 import { orderTotals } from './washer-catalog.js?v=soarfly-4';
-import { STORE_PRODUCTS } from './product-catalog.js?v=4';
+import { STORE_PRODUCTS } from './product-catalog.js?v=agua-10x-1';
 import { bindOfferLinks, currentOffer, legacyCartKey, offerForProduct, offerUrl, savedCartOffer } from './offer-context.js?v=3';
 import { SHIPPING_OPTIONS } from './shipping-rules.js?v=1';
 
@@ -109,7 +109,7 @@ export const Storefront = (() => {
     set('#summaryTitle', 'Resumo do pedido');
     set('#subtotalLabel', 'Produtos');
     set('#shippingLabel', 'Entrega padrão');
-    set('#totalLabel', 'Total dos produtos');
+    set('#totalLabel', 'Total no cartão');
     if (!cart || !root) {
       document.querySelector('#empty')?.classList.remove('hidden');
       document.querySelector('#checkoutLink')?.classList.add('hidden');
@@ -119,7 +119,7 @@ export const Storefront = (() => {
     const kit = kitById(cart.id);
     putCart(cart);
     const totalUnits = kit.units * cart.kitQuantity;
-    const { subtotal, pixTotal } = totalsFor({ ...cart, shippingService: 'standard' });
+    const { subtotal, pixTotal, pixDiscount } = totalsFor({ ...cart, shippingService: 'standard' });
     set('#cartCount', String(totalUnits));
     const checkoutLink = document.querySelector('#checkoutLink');
     checkoutLink?.setAttribute('href', PAYMENT_URL);
@@ -132,6 +132,8 @@ export const Storefront = (() => {
     set('#shippingFree', 'GRÁTIS');
     set('#total', brl(subtotal));
     set('#cartPixTotal', brl(pixTotal));
+    set('#cartPixDiscountValue', '−' + brl(pixDiscount));
+    document.querySelector('#cartPixDiscount')?.classList.toggle('hidden', !kit.caktoPixAvailable);
     document.querySelector('#cartPixOffer')?.classList.toggle('hidden', !kit.caktoPixAvailable);
     set('#chargedNote', 'Previsão de 5 a 7 dias corridos após a confirmação do pagamento. SEDEX disponível no checkout.');
     root.querySelector('[data-remove]')?.addEventListener('click', () => {

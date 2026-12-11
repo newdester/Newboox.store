@@ -1,5 +1,5 @@
-import { Storefront } from './storefront.js?v=editorial-5';
-import { AQUABLAST_KIT, AQUABLAST_VARIANTS } from './product-catalog.js?v=agua-1';
+import { Storefront } from './storefront.js?v=agua-10x-1';
+import { AQUABLAST_KIT, AQUABLAST_VARIANTS } from './product-catalog.js?v=agua-10x-1';
 import { setupGallery } from './product-page.js?v=4';
 
 const gallery = setupGallery();
@@ -34,6 +34,8 @@ function renderOffer() {
   document.querySelector('#agua-price').textContent = Storefront.brl(product.price);
   document.querySelector('#agua-pix').textContent = Storefront.brl(product.pixPrice);
   document.querySelector('#agua-installments').textContent = `Até ${product.maxInstallments}x sem juros no Mercado Pago`;
+  const oneOfferTotals = Storefront.totalsFor({ ...product, kitQuantity: 1, shippingService: 'standard' });
+  document.querySelector('#agua-pix-terms').textContent = `10% de desconto · economize ${Storefront.brl(oneOfferTotals.pixDiscount)} ${product.units > 1 ? 'neste kit' : 'por unidade'}`;
   const count = quantity();
   const totals = Storefront.totalsFor({ ...product, kitQuantity: count, shippingService: 'standard' });
   document.querySelector('#agua-total').hidden = count === 1;

@@ -48,7 +48,7 @@ const AQUABLAST_SINGLE = {
   price: 66.57,
   pixPrice: 59.91,
   caktoOfferKey: 'AQUABLAST',
-  maxInstallments: 12,
+  maxInstallments: 10,
   available: true,
   units: 1,
   currency: 'BRL'
@@ -73,7 +73,7 @@ export const AQUABLAST_KIT = {
   price: 133.14,
   pixPrice: 119.82,
   caktoOfferKey: 'AQUABLAST',
-  maxInstallments: 12,
+  maxInstallments: 10,
   available: true,
   units: 2,
   color: '1 azul + 1 preto',

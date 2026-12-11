@@ -1,4 +1,4 @@
-import { Storefront } from './storefront.js?v=shipping-1';
+import { Storefront } from './storefront.js?v=agua-10x-1';
 import { SHIPPING_OPTIONS, standardDeliveryRange } from './shipping-rules.js?v=1';
 import { formatPostalCode, lookupPostalCode, postalDigits, readDeliveryPreference, saveDeliveryPreference } from './shipping-location.js?v=1';
 
