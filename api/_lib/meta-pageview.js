@@ -1,6 +1,6 @@
-import { rateLimit, sendRateHeaders } from '../_lib/rate-limit.js';
-import { sendMetaPageView } from '../_lib/meta-capi.js';
-import { recordFunnelEvent } from '../_lib/funnel-store.js';
+import { rateLimit, sendRateHeaders } from './rate-limit.js';
+import { sendMetaPageView } from './meta-capi.js';
+import { recordFunnelEvent } from './funnel-store.js';
 import { offerPaths } from '../../assets/js/offer-context.js';
 
 const allowedOrigins = () => {
@@ -18,8 +18,9 @@ export default async function handler(request, response) {
   sendRateHeaders(response, quota);
   if (!quota.allowed) return response.status(429).json({ error: 'Muitas tentativas.' });
 
+  const origins = allowedOrigins();
   const origin = String(request.headers.origin || '');
-  if (!allowedOrigins().has(origin) && !isLocalOrigin(origin)) {
+  if (!origins.has(origin) && !isLocalOrigin(origin)) {
     return response.status(403).json({ error: 'Origem inválida.' });
   }
 
@@ -31,7 +32,7 @@ export default async function handler(request, response) {
   let sourceUrl;
   try { sourceUrl = new URL(String(request.body?.eventSourceUrl || '')); } catch {}
   if (!sourceUrl || !offerPaths.includes(sourceUrl.pathname) || sourceUrl.search || sourceUrl.hash
-    || (!allowedOrigins().has(sourceUrl.origin) && !isLocalOrigin(sourceUrl.origin))) {
+    || (!origins.has(sourceUrl.origin) && !isLocalOrigin(sourceUrl.origin))) {
     return response.status(400).json({ error: 'Página de origem inválida para o PageView.' });
   }
 

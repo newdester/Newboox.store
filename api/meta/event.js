@@ -1,6 +1,7 @@
 import { rateLimit, sendRateHeaders } from '../_lib/rate-limit.js';
 import { sendMetaFunnelEvent } from '../_lib/meta-capi.js';
 import { recordFunnelEvent } from '../_lib/funnel-store.js';
+import metaPageView from '../_lib/meta-pageview.js';
 import { offerPaths } from '../../assets/js/offer-context.js';
 
 const origins = () => {
@@ -41,6 +42,10 @@ function customData(value = {}) {
 }
 
 export default async function handler(request, response) {
+  let requestType = '';
+  try { requestType = new URL(request.url || '/', 'https://newboox.store').searchParams.get('type') || ''; } catch {}
+  if (requestType === 'pageview') return metaPageView(request, response);
+
   if (request.method !== 'POST') return response.status(405).json({ error: 'Método não permitido.' });
   const quota = rateLimit(request, 'meta-funnel-event', { limit: 120, windowMs: 60_000 });
   sendRateHeaders(response, quota);

@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
-  "rewrites": [],
+  "rewrites": [
+    { "source": "/api/meta/pageview", "destination": "/api/meta/event?type=pageview" }
+  ],
   "redirects": [
     { "source": "/carrinho", "destination": "/cart", "permanent": true },
     { "source": "/carrinho.html", "destination": "/cart", "permanent": true },

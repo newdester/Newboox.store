@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import adminOverview from './api/admin/overview.js';
 import metaFunnelEvent from './api/meta/event.js';
-import metaPageView from './api/meta/pageview.js';
+import metaPageView from './api/_lib/meta-pageview.js';
 import mercadoPagoWebhook from './api/mercadopago/webhook.js';
 import caktoWebhook from './api/cakto/webhook.js';
 import caktoCreatePix from './api/cakto/create-pix.js';
