@@ -32,7 +32,7 @@ O checkout envia InitiateCheckout e AddPaymentInfo quando a pessoa escolhe Pix o
 
 - No Vercel, use o repositório `newdester/Newboox.store`, selecione a branch `main` e mantenha o diretório raiz como `./`.
 - Em **Settings → Environment Variables**, cadastre `MP_PUBLIC_KEY` e `MP_ACCESS_TOKEN`; não as coloque em arquivos do projeto.
-- Para Pix AquaBlast, cadastre `CLIENT_ID_CAKTO` (configuração), `API_CAKTO` (secret), `WEBHOOK_CAKTO_SECRET` (secret), `WEBHOOK_LINK_CAKTO` e `CAKTO_OFFER_IDS` (configuração JSON). Exemplo: `{"AQUABLAST_1UN":"id-oferta-1-unidade","AQUABLAST_2UN":"id-oferta-kit-2"}`. Use IDs de ofertas ativas desta conta; o checkout rejeita a cobrança se o total retornado pela Cakto diferir do exibido.
+- Para Pix AquaBlast, cadastre `CLIENT_ID_CAKTO` (configuração), `API_CAKTO` (secret), `WEBHOOK_CAKTO_SECRET` (secret), `WEBHOOK_LINK_CAKTO` e `CAKTO_OFFER_IDS` (configuração JSON). As ofertas ativas atuais são `xgvj2xi` (1 unidade) e `33yuz4j` (kit de 2); exemplo: `{"AQUABLAST_1UN":"xgvj2xi","AQUABLAST_2UN":"33yuz4j"}`. O checkout rejeita a cobrança se o total retornado pela Cakto diferir do exibido.
 - A chave de API Cakto precisa de `payments` + `write` para gerar Pix e `orders` + `read` para consultar o status. Cadastre no painel a URL `https://newboox.store/api/cakto/webhook`, com o mesmo segredo em `WEBHOOK_CAKTO_SECRET`, e assine `purchase_approved` para confirmar as vendas na Meta.
 - Para salvar o funil no painel entre deploys, crie um banco Redis REST no Upstash e cadastre `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN` como variáveis protegidas da Production na Vercel.
 - Use uma URL pública com HTTPS em `PUBLIC_BASE_URL`.

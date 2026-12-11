@@ -6,7 +6,7 @@ let tokenRequest;
 const clientId = () => String(process.env.CAKTO_CLIENT_ID || process.env.CLIENT_ID_CAKTO || '').trim();
 const clientSecret = () => String(process.env.CAKTO_CLIENT_SECRET || process.env.API_CAKTO || '').trim();
 const directToken = () => String(process.env.CAKTO_ACCESS_TOKEN || '').trim();
-const publicOfferIds = Object.freeze({ AQUABLAST_1UN: 'xgvj2xi', AQUABLAST_2UN: '33yuz4i' });
+const publicOfferIds = Object.freeze({ AQUABLAST_1UN: 'xgvj2xi', AQUABLAST_2UN: '33yuz4j' });
 
 export function caktoCredentialsConfigured() {
   return Boolean(directToken() || (clientId() && clientSecret()));
