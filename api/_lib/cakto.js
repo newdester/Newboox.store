@@ -48,6 +48,16 @@ function caktoErrorMessage(result) {
 export function caktoOfferIdFor(product) {
   const key = String(product?.caktoOfferKey || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
   if (!key) return '';
+  const offerIdsJson = String(process.env.CAKTO_OFFER_IDS || '').trim();
+  if (offerIdsJson) {
+    try {
+      const offerIds = JSON.parse(offerIdsJson);
+      if (!offerIds || typeof offerIds !== 'object' || Array.isArray(offerIds)) return '';
+      return String(offerIds[key] || '').trim().slice(0, 120);
+    } catch {
+      return '';
+    }
+  }
   return String(
     process.env[`CAKTO_OFFER_ID_${key}`] ||
     publicOfferIds[key] ||
