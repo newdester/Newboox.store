@@ -145,14 +145,23 @@ export default async function handler(request, response) {
       }
     });
   } catch (error) {
-    console.error('Cakto Pix creation failed', { status: Number(error.status) || 0, reason: String(error.message || '').slice(0, 180) });
+    const reason = String(error.message || '').slice(0, 240);
+    console.error('Cakto Pix creation failed', { status: Number(error.status) || 0, reason });
     const status = Number(error.status) === 429 ? 429 : Number(error.status) === 403 ? 403 : Number(error.status) === 400 ? 422 : 502;
-    const message = Number(error.status) === 401
+    const offerRejected = /items:.*(offer|oferta).*(not found|não encontr|inativ|produto)/i.test(reason);
+    const accountBlocked = /(producer|creator|produtor|conta).*(blocked|bloquead)/i.test(reason);
+    const message = Number(error.status) === 401 || reason === 'cakto_auth_failed'
       ? 'A Cakto não aceitou as credenciais desta integração. Confira CLIENT_ID_CAKTO e API_CAKTO na Vercel.'
       : Number(error.status) === 403
         ? 'A chave da Cakto precisa das permissões Pagamentos (payments) e Escrita (write).'
         : Number(error.status) === 400
-          ? 'A Cakto recusou a cobrança. Confira se a oferta está ativa, pertence à conta e está configurada para Pix.'
+          ? offerRejected
+            ? 'A Cakto não encontrou uma oferta AquaBlast ativa nesta conta. Confira se o ID da oferta Pix corresponde ao produto correto e se ela continua ativa.'
+            : accountBlocked
+              ? 'A conta Cakto está bloqueada ou ainda não habilitada para criar cobranças Pix. Confira o status da conta Cakto Banking no painel.'
+              : reason && reason !== 'cakto_api_failed'
+                ? `A Cakto rejeitou os dados do Pix: ${reason}. Confira a oferta e os dados de cobrança.`
+                : 'A Cakto rejeitou a cobrança (HTTP 400), mas não enviou um detalhe legível. Confira a oferta ativa e o status da conta Cakto.'
           : 'Não foi possível gerar o Pix da Cakto agora. Confira as credenciais, escopos e a oferta vinculada.';
     return response.status(status).json({ error: message });
   }

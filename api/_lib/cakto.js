@@ -16,6 +16,35 @@ export function caktoWebhookSecret() {
   return String(process.env.CAKTO_WEBHOOK_SECRET || process.env.WEBHOOK_CAKTO_SECRET || '').trim();
 }
 
+function errorText(value, depth = 0) {
+  if (depth > 3 || value == null) return '';
+  if (typeof value === 'string' || typeof value === 'number') return String(value).trim();
+  if (Array.isArray(value)) return value.map(item => errorText(item, depth + 1)).filter(Boolean).join('; ');
+  if (typeof value === 'object') {
+    return Object.entries(value)
+      .filter(([key]) => /^[a-zA-Z_]{1,48}$/.test(key))
+      .map(([key, item]) => {
+        const message = errorText(item, depth + 1);
+        return message ? `${key}: ${message}` : '';
+      })
+      .filter(Boolean)
+      .join('; ');
+  }
+  return '';
+}
+
+function caktoErrorMessage(result) {
+  const direct = errorText(result?.detail) || errorText(result?.message) || errorText(result?.error);
+  if (direct) return direct.slice(0, 320);
+  const validationFields = ['items', 'paymentMethod', 'customer', 'address', 'pixExpiresIn', 'coupon', 'non_field_errors'];
+  const validation = validationFields
+    .filter(key => result && Object.hasOwn(result, key))
+    .map(key => `${key}: ${errorText(result[key])}`)
+    .filter(value => !value.endsWith(': '))
+    .join('; ');
+  return validation.slice(0, 320);
+}
+
 export function caktoOfferIdFor(product) {
   const key = String(product?.caktoOfferKey || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
   if (!key) return '';
@@ -67,9 +96,13 @@ export async function caktoRequest(path, { method = 'GET', body, idempotencyKey 
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     signal: AbortSignal.timeout(9000)
   });
-  const result = await response.json().catch(() => ({}));
+  const responseText = await response.text();
+  let result = {};
+  try {
+    result = responseText ? JSON.parse(responseText) : {};
+  } catch {}
   if (!response.ok) {
-    const message = String(result.detail || result.message || result.error || '');
+    const message = caktoErrorMessage(result);
     throw Object.assign(new Error(message || 'cakto_api_failed'), { status: response.status });
   }
   return result;

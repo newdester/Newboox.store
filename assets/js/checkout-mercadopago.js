@@ -326,7 +326,10 @@ const cardDeclines = {
         body: JSON.stringify(payload)
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Não foi possível gerar o Pix Cakto.');
+      if (!response.ok) {
+        if (response.status === 422 || response.status === 400) pixAttemptKey = '';
+        throw new Error(result.error || 'Não foi possível gerar o Pix Cakto.');
+      }
       if (!['pending', 'in_process', 'authorized'].includes(result.status) || !result.pix?.qr_code) {
         throw new Error('A Cakto não retornou um código Pix válido. Confira a oferta e tente novamente.');
       }

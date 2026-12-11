@@ -25,13 +25,14 @@ export default async function handler(request, response) {
   const carrier = shippingService === 'sedex' ? 'SEDEX' : shippingService === 'fedex' ? 'FedEx' : 'Correios - Entrega Padrão';
   const email = String(formData.payer?.email || '').trim();
   if (!formData.payment_method_id || !/^\S+@\S+\.\S+$/.test(email)) return response.status(422).json({ error: 'Dados de pagamento incompletos.' });
-  if (formData.payment_method_id === 'pix' || formData.payment_method_id === 'account_money' || formData.payment_type_id !== 'credit_card' || !formData.token) {
+  if (formData.payment_method_id === 'pix' || formData.payment_method_id === 'account_money' || !formData.token) {
     return response.status(422).json({ error: 'Para Pix, selecione Pix Cakto. Este endpoint aceita apenas cartão de crédito pelo Mercado Pago.' });
   }
-  const paymentType = formData.payment_method_id === 'pix' ? 'bank_transfer' : 'credit_card';
-  if (formData.payment_type_id && formData.payment_type_id !== paymentType) {
+  // Card Payment Brick can omit payment_type_id; this route handles credit cards only.
+  if (formData.payment_type_id && formData.payment_type_id !== 'credit_card') {
     return response.status(422).json({ error: 'Este meio de pagamento não está disponível para esta compra.' });
   }
+  const paymentType = 'credit_card';
 
   const installments = paymentType === 'credit_card' ? Number(formData.installments ?? 1) : 1;
   if (!Number.isInteger(installments) || installments < 1 || installments > product.maxInstallments) {
