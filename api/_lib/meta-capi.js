@@ -6,6 +6,12 @@ const hash = value => {
   const normalized = String(value || '').trim().toLowerCase();
   return normalized ? createHash('sha256').update(normalized).digest('hex') : '';
 };
+const hashEmail = value => hash(String(value || '').trim().toLowerCase());
+const hashPhone = value => {
+  let digits = String(value || '').replace(/\D/g, '');
+  if (digits.length === 10 || digits.length === 11) digits = `55${digits}`;
+  return hash(digits);
+};
 
 export async function sendMetaPurchase(payment) {
   const pixelId = process.env.META_PIXEL_ID;
@@ -142,10 +148,12 @@ export async function sendMetaPageView({ eventId, eventSourceUrl, fbp, fbc, clie
   }
 }
 
-export async function sendMetaFunnelEvent({ eventName, eventId, eventSourceUrl, customData, fbp, fbc, clientIp, userAgent }) {
+export async function sendMetaFunnelEvent({ eventName, eventId, eventSourceUrl, customData, fbp, fbc, clientIp, userAgent, email, phone }) {
   const pixelId = process.env.META_PIXEL_ID;
   const accessToken = process.env.META_ACCESS_TOKEN;
   if (!pixelId || !accessToken) return { sent: false, reason: 'meta_not_configured' };
+  const hashedEmail = hashEmail(email);
+  const hashedPhone = hashPhone(phone);
   const event = {
     event_name: eventName,
     event_time: Math.floor(Date.now() / 1000),
@@ -153,6 +161,8 @@ export async function sendMetaFunnelEvent({ eventName, eventId, eventSourceUrl, 
     action_source: 'website',
     event_source_url: eventSourceUrl,
     user_data: {
+      ...(hashedEmail ? { em: [hashedEmail] } : {}),
+      ...(hashedPhone ? { ph: [hashedPhone] } : {}),
       ...(fbp ? { fbp: String(fbp).slice(0, 200) } : {}),
       ...(fbc ? { fbc: String(fbc).slice(0, 500) } : {}),
       ...(clientIp ? { client_ip_address: String(clientIp).slice(0, 64) } : {}),

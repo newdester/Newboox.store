@@ -66,10 +66,13 @@ export default async function handler(request, response) {
 
   const details = customData(request.body?.parameters);
   const clientIp = String(request.headers['x-forwarded-for'] || request.socket?.remoteAddress || '').split(',')[0].trim();
+  const suppliedUserData = request.body?.userData && typeof request.body.userData === 'object' ? request.body.userData : {};
   const result = await sendMetaFunnelEvent({
     eventName, eventId, eventSourceUrl: `${sourceUrl.origin}${sourceUrl.pathname}`,
     customData: details, fbp: request.body?.fbp, fbc: request.body?.fbc,
-    clientIp, userAgent: request.headers['user-agent']
+    clientIp, userAgent: request.headers['user-agent'],
+    email: ['InitiateCheckout', 'AddPaymentInfo'].includes(eventName) ? String(suppliedUserData.email || '').slice(0, 254) : '',
+    phone: ['InitiateCheckout', 'AddPaymentInfo'].includes(eventName) ? String(suppliedUserData.phone || '').slice(0, 32) : ''
   });
   const analytics = await recordFunnelEvent({
     eventName, eventId, eventTime: Date.now(), path: sourceUrl.pathname,

@@ -42,7 +42,7 @@
   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL_ID);
   const pagePath = location.pathname.replace(/\/$/, '') || '/';
-  if (window.META_AUTO_PAGEVIEW !== false && ['/', '/game', '/lampada', '/mel'].includes(pagePath)) {
+  if (window.META_AUTO_PAGEVIEW !== false && ['/', '/game', '/lampada', '/mel', '/agua'].includes(pagePath)) {
     const eventId = `pv_${window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`}`;
     const attribution = captureAttribution();
     fbq('track', 'PageView', {}, { eventID: eventId });
@@ -66,7 +66,7 @@
   const content = product => ({ content_ids: [product.id], content_name: product.title, content_type: 'product', currency: product.currency || 'BRL', value: Number(product.price) });
   const funnelEvents = new Set(['ViewContent', 'AddToCart', 'InitiateCheckout', 'AddPaymentInfo']);
   const createEventId = () => `evt_${window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`}`;
-  const sendFunnelEvent = (event, parameters, eventId) => {
+  const sendFunnelEvent = (event, parameters, eventId, userData) => {
     const attribution = captureAttribution();
     const payload = {
       eventName: event,
@@ -74,7 +74,8 @@
       eventSourceUrl: `${location.origin}${pagePath}`,
       parameters,
       fbp: attribution.fbp,
-      fbc: attribution.fbc
+      fbc: attribution.fbc,
+      ...(userData && typeof userData === 'object' ? { userData } : {})
     };
     const send = () => fetch('/api/meta/event', {
       method: 'POST',
@@ -88,9 +89,9 @@
     }).catch(() => { setTimeout(() => { send().catch(() => {}); }, 700); });
   };
   window.MetaPixel = {
-    track: (event, parameters = {}, eventId = createEventId()) => {
+    track: (event, parameters = {}, eventId = createEventId(), userData) => {
       window.fbq?.('track', event, parameters, { eventID: eventId });
-      if (funnelEvents.has(event)) sendFunnelEvent(event, parameters, eventId);
+      if (funnelEvents.has(event)) sendFunnelEvent(event, parameters, eventId, userData);
       return eventId;
     },
     trackCustom: (event, parameters = {}) => window.fbq?.('trackCustom', event, parameters),

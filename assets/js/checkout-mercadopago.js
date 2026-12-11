@@ -1,8 +1,8 @@
-import { Storefront } from './storefront.js?v=agua-cakto-fedex-1';
+import { Storefront } from './storefront.js?v=20261211-meta-events';
 import { SHIPPING_OPTIONS, standardDeliveryRange } from './shipping-rules.js?v=agua-cakto-fedex-1';
 import { formatPostalCode, lookupPostalCode, postalDigits, readDeliveryPreference, saveDeliveryPreference } from './shipping-location.js?v=1';
 
-const PAYMENT_TRACKING_KEY = `${Storefront.PAYMENT}:tracking`;
+const META_CHECKOUT_EVENTS_KEY = 'newboox_meta_checkout_events_v1';
 
 const cardBrickErrors = {
   get_payment_methods_failed: 'Não foi possível consultar os cartões aceitos pelo Mercado Pago. Tente novamente.',
@@ -39,7 +39,6 @@ const cardDeclines = {
   let pixAttemptKey = '';
   let pixPollVersion = 0;
   let pixGenerating = false;
-  let paymentTracked = false;
 
   const showStep = (step, scroll = true) => {
     activeStep = step;
@@ -176,19 +175,30 @@ const cardDeclines = {
     if (cardTerms) cardTerms.textContent = `Até ${selectedProduct.maxInstallments}x sem juros, conforme as opções disponíveis para o cartão.`;
   }
 
-  function trackPaymentStart(value) {
-    if (paymentTracked) return;
-    paymentTracked = true;
+  function claimCheckoutEvent(eventKey) {
+    if (!cart.checkoutId) Storefront.putCart(cart);
     try {
-      if (!cart.checkoutId) Storefront.putCart(cart);
-      if (localStorage.getItem(PAYMENT_TRACKING_KEY) === cart.checkoutId) return;
-      localStorage.setItem(PAYMENT_TRACKING_KEY, cart.checkoutId);
+      const saved = JSON.parse(localStorage.getItem(META_CHECKOUT_EVENTS_KEY) || '{}');
+      const record = saved.checkoutId === cart.checkoutId ? saved.events || {} : {};
+      if (record[eventKey]) return false;
+      record[eventKey] = true;
+      localStorage.setItem(META_CHECKOUT_EVENTS_KEY, JSON.stringify({ checkoutId: cart.checkoutId, events: record }));
     } catch {}
+    return true;
+  }
+
+  function trackInitiateCheckout() {
+    if (!claimCheckoutEvent('InitiateCheckout')) return;
+    const details = { value: Storefront.totalFor(cart), currency: 'BRL', num_items: selectedProduct.units * quantity };
+    const userData = { email: customer?.email || '', phone: customer?.phone || '' };
+    try { Storefront.track('InitiateCheckout', cart, details, `evt_ic-${cart.checkoutId}`, userData); } catch {}
+  }
+
+  function trackAddPaymentInfo(method, value) {
+    if (!claimCheckoutEvent(`AddPaymentInfo:${method}`)) return;
     const details = { value, currency: 'BRL', num_items: selectedProduct.units * quantity };
-    try {
-      Storefront.track('InitiateCheckout', cart, details, `evt_ic-${cart.checkoutId}`);
-      Storefront.track('AddPaymentInfo', cart, details, `evt_api-${cart.checkoutId}`);
-    } catch {}
+    const userData = { email: customer?.email || '', phone: customer?.phone || '' };
+    try { Storefront.track('AddPaymentInfo', cart, details, `evt_api-${cart.checkoutId}-${method}`, userData); } catch {}
   }
 
   async function postPayment(formData) {
@@ -333,6 +343,7 @@ const cardDeclines = {
       if (!['pending', 'in_process', 'authorized'].includes(result.status) || !result.pix?.qr_code) {
         throw new Error('A Cakto não retornou um código Pix válido. Confira a oferta e tente novamente.');
       }
+      trackAddPaymentInfo('pix', Number(result.amount) || Storefront.totalsFor(cart).pixTotal);
       sessionStorage.setItem(Storefront.PAYMENT, JSON.stringify(result));
       pixAttemptKey = '';
       renderPix(result);
@@ -388,6 +399,7 @@ const cardDeclines = {
                 throw new Error('Essa condição sem juros não pôde ser confirmada para o cartão. Selecione outra parcela sem acréscimo ou pague à vista.');
               }
             }
+            trackAddPaymentInfo('card', amount);
             await postPayment({ ...formData, payer: { ...formData.payer, email: customer.email } });
           } catch (error) {
             setStatus(error.message, true);
@@ -429,7 +441,6 @@ const cardDeclines = {
       $('protectedLabel').textContent = method === 'pix' ? 'Pix seguro pela Cakto' : 'Cartão protegido pelo Mercado Pago';
       renderSummary();
       setStatus('');
-      trackPaymentStart(method === 'pix' ? Storefront.totalsFor(cart).pixTotal : Storefront.totalFor(cart));
     }
     if (method === 'card') await renderCardBrick();
     if (method === 'pix') await generatePix();
@@ -477,6 +488,7 @@ const cardDeclines = {
     document.querySelectorAll('[data-progress]').forEach(item => { const value = Number(item.dataset.progress); item.classList.toggle('active', value === 4); item.classList.toggle('complete', value < 4); });
     $('paymentTitle').focus({ preventScroll: true });
     $('paymentArea').scrollIntoView({ behavior: 'smooth' });
+    trackInitiateCheckout();
   });
 
   document.querySelectorAll('[data-method]').forEach(button => button.addEventListener('click', async () => {

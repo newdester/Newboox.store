@@ -9,7 +9,7 @@ responsiveCss.href = '/assets/css/responsive.css';
 document.head.append(responsiveCss);
 if (!window.MetaPixel && !document.querySelector('script[src*="assets/js/meta-pixel.js"]')) {
   const metaPixel = document.createElement('script');
-  metaPixel.src = '/assets/js/meta-pixel.js?v=20261126-game';
+  metaPixel.src = '/assets/js/meta-pixel.js?v=20261211-meta-funnel';
   document.head.append(metaPixel);
 }
 
@@ -199,9 +199,16 @@ export const Storefront = (() => {
       : 'Recebemos seu pedido. Assim que o Mercado Pago confirmar, enviaremos a confirmação por e-mail.';
   };
 
-  const track = (event, product, extra = {}, eventId) => {
+  const track = (event, product, extra = {}, eventId, userData) => {
+    if (event === 'Purchase' && eventId) {
+      const key = `newboox_meta_browser_event:${eventId}`;
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+      } catch {}
+    }
     const normalized = { ...product, currency: 'BRL', price: totalFor(product) };
-    const send = () => window.MetaPixel?.track(event, { ...window.MetaPixel.content(normalized), ...extra }, eventId);
+    const send = () => window.MetaPixel?.track(event, { ...window.MetaPixel.content(normalized), ...extra }, eventId, userData);
     if (window.MetaPixel) send();
     else window.addEventListener('meta-pixel-ready', send, { once: true });
   };
