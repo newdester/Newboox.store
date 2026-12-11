@@ -7,6 +7,7 @@ import adminOverview from './api/admin/overview.js';
 import metaFunnelEvent from './api/meta/event.js';
 import metaPageView from './api/meta/pageview.js';
 import mercadoPagoWebhook from './api/mercadopago/webhook.js';
+import caktoWebhook from './api/cakto/webhook.js';
 import { paymentAmount, shippingAmount, shippingServiceFrom, storeProduct, storeProducts } from './api/_lib/catalog.js';
 import { sendMetaPurchase } from './api/_lib/meta-capi.js';
 import { localeFromHeaders } from './api/locale.js';
@@ -154,9 +155,12 @@ http.createServer(async (req, res) => {
       return metaFunnelEvent(request, response);
     } catch { return reply(res, 400, { error: 'Corpo inválido.' }); }
   }
-  if (req.method === 'POST' && url.pathname === '/api/mercadopago/webhook') {
+  const webhook = url.pathname === '/api/cakto/webhook' ? caktoWebhook
+    : req.method === 'POST' && url.pathname === '/api/mercadopago/webhook' ? mercadoPagoWebhook
+    : null;
+  if (webhook) {
     try {
-      const body = await readBody(req);
+      const body = req.method === 'POST' ? await readBody(req) : undefined;
       const request = { method: req.method, headers: req.headers, socket: req.socket, query: Object.fromEntries(url.searchParams), body };
       const response = {
         setHeader: (name, value) => res.setHeader(name, value),
@@ -164,7 +168,7 @@ http.createServer(async (req, res) => {
         json(payload) { return reply(res, this.code || 200, payload); },
         end() { res.writeHead(this.code || 200); res.end(); }
       };
-      return mercadoPagoWebhook(request, response);
+      return webhook(request, response);
     } catch { return reply(res, 400, { error: 'Corpo inválido.' }); }
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return reply(res, 405, { error: 'Método não permitido.' });
