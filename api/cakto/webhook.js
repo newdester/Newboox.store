@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { caktoOfferIdFor, caktoWebhookSecret } from '../_lib/cakto.js';
 import { rateLimit, sendRateHeaders } from '../_lib/rate-limit.js';
 import { sendMetaPurchase } from '../_lib/meta-capi.js';
-import { STORE_PRODUCTS } from '../../assets/js/product-catalog.js';
+import { AIRFRYER_PRODUCT, STORE_PRODUCTS } from '../../assets/js/product-catalog.js';
 
 const header = (request, name) => String(request.headers?.[name.toLowerCase()] || '');
 const sameSecret = (left, right) => {
@@ -46,7 +46,7 @@ function asMetaPayment(order, product) {
     metaEventId: `cakto_order_${order.id}`,
     status: order.status === 'paid' ? 'approved' : String(order.status || ''),
     transaction_amount: Number.isFinite(amount) ? amount : 0,
-    currency_id: String(order.currency || 'BRL'),
+    currency_id: String(order.currency || product?.currency || 'BRL'),
     date_approved: order.paidAt || order.createdAt || '',
     external_reference: `cakto:${order.id}`,
     payer: { email: String(customer.email || '') },
@@ -63,7 +63,7 @@ function asMetaPayment(order, product) {
       customer_zip: String(address.zipcode || '').replace(/\D/g, '').slice(0, 8),
       meta_fbp: String(order.fbp || ''),
       meta_fbc: String(order.fbc || ''),
-      meta_source_url: `${baseUrl}/agua`
+      meta_source_url: `${baseUrl}${product?.url || '/agua'}`
     }
   };
 }
@@ -106,9 +106,9 @@ export default async function handler(request, response) {
     return response.status(400).json({ error: 'Notificação da Cakto inválida.' });
   }
 
-  const aquaOfferProducts = STORE_PRODUCTS.filter(product => product.id.startsWith('aquablast-'));
+  const metaProducts = [...STORE_PRODUCTS.filter(product => product.id.startsWith('aquablast-')), AIRFRYER_PRODUCT];
   const productsByOfferId = new Map();
-  for (const product of aquaOfferProducts) {
+  for (const product of metaProducts) {
     const offerId = caktoOfferIdFor(product);
     if (!offerId) continue;
     productsByOfferId.set(offerId, [...(productsByOfferId.get(offerId) || []), product]);

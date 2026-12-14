@@ -46,6 +46,8 @@ function caktoErrorMessage(result) {
 }
 
 export function caktoOfferIdFor(product) {
+  const directOfferId = String(product?.caktoOfferId || '').trim();
+  if (directOfferId) return directOfferId.slice(0, 120);
   const key = String(product?.caktoOfferKey || '').toUpperCase().replace(/[^A-Z0-9_]/g, '');
   if (!key) return '';
   const offerIdsJson = String(process.env.CAKTO_OFFER_IDS || '').trim();

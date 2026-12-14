@@ -1,0 +1,103 @@
+.airfryer-page{--air-ink:#121923;--air-muted:#546173;--air-blue:#075fdf;--air-blue-dark:#0649a8;--air-line:#dbe2eb;margin:0;background:#fff;color:var(--air-ink);font:400 16px/1.55 var(--store-font,Inter,Arial,sans-serif);overflow-x:clip}
+.airfryer-page *,.airfryer-page *:before,.airfryer-page *:after{box-sizing:border-box}
+.airfryer-page a{color:inherit}
+.airfryer-notice{display:flex;justify-content:center;align-items:center;gap:9px;min-height:35px;padding:6px 14px;background:var(--air-ink);color:#fff;font-size:.7rem;font-weight:750;letter-spacing:.11em;text-align:center}
+.airfryer-notice__dot{width:7px;height:7px;border-radius:50%;background:#4ed49a}
+.airfryer-header{position:sticky;z-index:10;top:0;display:flex;align-items:center;gap:22px;min-height:70px;padding:10px max(22px,calc((100% - 1160px)/2));border-bottom:1px solid var(--air-line);background:#fffffff0;backdrop-filter:blur(14px)}
+.airfryer-brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.airfryer-brand img{width:38px;height:38px;border-radius:8px}
+.airfryer-brand>span{font:400 1.55rem/1 Anton,Impact,sans-serif;letter-spacing:.015em}
+.airfryer-brand>span>span{color:var(--air-blue)}
+.airfryer-header__link{margin-left:auto;color:var(--air-muted)!important;font-size:.88rem;font-weight:650;text-decoration:none}
+.airfryer-header__link:hover{color:var(--air-blue)!important}
+.airfryer-header__button{padding:10px 17px;border-radius:999px;background:var(--air-ink);color:#fff!important;font-size:.85rem;font-weight:750;text-decoration:none}
+.airfryer-header__button:hover{background:var(--air-blue)}
+.airfryer-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.78fr);align-items:center;gap:clamp(36px,7vw,100px);max-width:1160px;min-height:625px;margin:0 auto;padding:72px 24px 64px}
+.airfryer-hero:before{position:absolute;z-index:-1;inset:0 calc((1160px - 100vw)/2) 0;content:"";background-color:#f8fbff;background-image:linear-gradient(to right,#075fdf0c 1px,transparent 1px),linear-gradient(to bottom,#075fdf0c 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(#000 25%,transparent 100%)}
+.airfryer-hero__copy{max-width:610px}
+.airfryer-eyebrow{margin:0 0 13px;color:var(--air-blue);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.airfryer-hero h1{margin:0;font:400 clamp(4rem,8.5vw,7.3rem)/.88 Anton,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase}
+.airfryer-hero h1 span{color:var(--air-blue)}
+.airfryer-hero__lead{max-width:510px;margin:22px 0;color:var(--air-muted);font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.55}
+.airfryer-hero__price{display:grid;gap:1px;margin:0 0 16px}
+.airfryer-hero__price>span{color:var(--air-muted);font-size:.8rem;font-weight:700}
+.airfryer-hero__price>strong{font:400 2.25rem/1.1 Anton,Impact,sans-serif}
+.airfryer-hero__price>small{max-width:420px;color:var(--air-muted);font-size:.76rem}
+.airfryer-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-width:min(100%,275px);min-height:54px;padding:12px 18px;border:0;border-radius:9px;background:var(--air-blue);color:#fff!important;font-size:.93rem;font-weight:800;text-decoration:none;transition:background 180ms ease,transform 180ms ease,box-shadow 180ms ease;box-shadow:0 10px 24px #075fdf25}
+.airfryer-cta:hover:not([aria-disabled=true]){transform:translateY(-2px);background:var(--air-blue-dark);box-shadow:0 14px 28px #075fdf35}
+.airfryer-cta[aria-disabled=true]{cursor:not-allowed;background:#8c9bad;box-shadow:none}
+.airfryer-cta>span:last-child{font-size:1.25rem}
+.airfryer-redirect-note{margin:9px 0 0;color:var(--air-muted);font-size:.74rem}
+.airfryer-checkout-status{margin:4px 0 0;color:#9b3c00;font-size:.76rem}
+.airfryer-hero__visual{position:relative;display:grid;justify-items:center;padding:32px 20px 20px}
+.airfryer-book{position:relative;isolation:isolate;display:flex;flex-direction:column;width:clamp(230px,27vw,324px);min-height:405px;padding:24px 25px 20px;overflow:hidden;border:1px solid #1b2938;border-radius:5px 14px 14px 5px;background:linear-gradient(142deg,#101b2a,#18283b 56%,#0d1420);color:#fff;box-shadow:16px 22px 42px #10141b35,inset 7px 0 #fff1;transform:rotate(2deg)}
+.airfryer-book:before,.airfryer-book:after{position:absolute;z-index:-1;right:-85px;bottom:47px;width:245px;height:245px;border:1px solid #82b6ff7a;border-radius:50%;content:""}
+.airfryer-book:after{right:-38px;bottom:92px;width:163px;height:163px;border-color:#82b6ff52}
+.airfryer-book__brand{font-size:.63rem;font-weight:850;letter-spacing:.19em}
+.airfryer-book__rule{width:40px;height:3px;margin:18px 0 14px;background:#76aaff}
+.airfryer-book__kicker{margin:0 0 10px;color:#bdd4ff;font-size:.54rem;font-weight:800;letter-spacing:.14em}
+.airfryer-book h2{margin:0;font:400 clamp(2.2rem,4vw,3rem)/.91 Anton,Impact,sans-serif}
+.airfryer-book h2 em{color:#96bdff;font-style:normal}
+.airfryer-book__subtitle{max-width:200px;margin:12px 0 0;color:#d7e3f4;font-size:.7rem;line-height:1.35}
+.airfryer-book__plate{position:relative;width:148px;height:82px;margin:auto auto 12px;border:7px solid #ecf2fb;border-radius:50%;background:radial-gradient(ellipse,#d99045 0 22%,#c26032 23% 32%,#406a4c 34% 38%,#d9a24b 39% 52%,#a7472f 53% 59%,#f5f7fb 60%);box-shadow:0 10px 20px #0005;transform:rotate(-7deg)}
+.airfryer-book__plate span{position:absolute;width:9px;height:9px;border-radius:50%;background:#f4dc9a}
+.airfryer-book__plate span:nth-child(1){top:17px;left:37px}.airfryer-book__plate span:nth-child(2){top:40px;left:66px}.airfryer-book__plate span:nth-child(3){top:19px;right:34px}
+.airfryer-book__plate i{position:absolute;right:43px;bottom:13px;width:19px;height:8px;border-radius:50%;background:#699051}
+.airfryer-book__footer{color:#d7e3f4;font-size:.52rem;font-weight:800;letter-spacing:.16em}
+.airfryer-spark{position:absolute;color:#2675eb}.airfryer-spark--one{top:14px;right:17px;font-size:3rem}.airfryer-spark--two{bottom:50px;left:12px;color:#87b7ff;font-size:2rem}
+.airfryer-visual-caption{margin:21px 0 0;color:var(--air-muted);font-size:.77rem}
+.airfryer-value-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 44px;padding:18px 22px;border-block:1px solid var(--air-line);background:#fff}
+.airfryer-value-strip>div{display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700}
+.airfryer-value-icon{display:grid;width:28px;height:28px;place-items:center;border-radius:50%;background:#eaf2ff;color:var(--air-blue);font-size:.62rem;font-weight:850}
+.airfryer-section{max-width:1080px;margin:0 auto;padding:86px 24px 34px}
+.airfryer-section__heading{max-width:600px}
+.airfryer-section h2,.airfryer-how h2,.airfryer-faq h2{margin:0;font:400 clamp(2.5rem,5vw,4.4rem)/.96 Anton,Impact,sans-serif;text-transform:uppercase}
+.airfryer-intro__text{max-width:730px;margin:20px 0 0 auto;color:var(--air-muted);font-size:1.08rem}
+.airfryer-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1080px;margin:0 auto;padding:20px 24px 86px}
+.airfryer-feature-card{display:flex;flex-direction:column;min-height:230px;padding:23px;border:1px solid var(--air-line);border-radius:12px;background:#f6f8fb;transition:transform 240ms ease,box-shadow 240ms ease}
+.airfryer-feature-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #10141b12}
+.airfryer-feature-card--dark{background:var(--air-ink);color:#fff;border-color:var(--air-ink)}
+.airfryer-feature-card--blue{background:#eaf2ff;border-color:#c8dcff}
+.airfryer-feature-card__number{color:var(--air-blue);font:400 2.3rem/1 Anton,Impact,sans-serif}
+.airfryer-feature-card--dark .airfryer-feature-card__number{color:#86b4ff}
+.airfryer-feature-card h3{margin:auto 0 6px;font-size:1.1rem;line-height:1.2}
+.airfryer-feature-card p{margin:0;color:var(--air-muted);font-size:.88rem}
+.airfryer-feature-card--dark p{color:#d5deea}
+.airfryer-how{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:60px;max-width:1080px;margin:0 auto;padding:67px 24px 84px;border-top:1px solid var(--air-line)}
+.airfryer-how__heading{align-self:start;position:sticky;top:98px}
+.airfryer-how ol{display:grid;gap:25px;margin:0;padding:0;list-style:none}
+.airfryer-how li{display:grid;grid-template-columns:58px 1fr;gap:15px;align-items:start}
+.airfryer-how li>span{color:#075fdf40;font:400 3.7rem/.9 Anton,Impact,sans-serif}
+.airfryer-how li h3{margin:0 0 4px;font:400 1.45rem/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.airfryer-how li p{margin:0;color:var(--air-muted)}
+.airfryer-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.55fr);align-items:center;gap:35px;max-width:1080px;margin:0 auto 84px;padding:clamp(26px,5vw,54px);border-radius:16px;background:var(--air-blue);color:#fff}
+.airfryer-offer .airfryer-eyebrow{color:#d7e7ff}
+.airfryer-offer h2{max-width:640px;margin:0;font:400 clamp(2.5rem,5vw,4.4rem)/.94 Anton,Impact,sans-serif;text-transform:uppercase}
+.airfryer-offer__copy>p:not(.airfryer-eyebrow):not(.airfryer-redirect-note):not(.airfryer-checkout-status){color:#edf4ff}
+.airfryer-offer__price{display:grid;gap:4px;justify-items:center;padding:25px 16px;border:1px solid #ffffff5e;border-radius:12px;background:#ffffff12}
+.airfryer-offer__price span{font-size:.68rem;font-weight:800;letter-spacing:.13em}
+.airfryer-offer__price strong{font:400 clamp(2.1rem,4vw,3.4rem)/1 Anton,Impact,sans-serif}
+.airfryer-offer__price small{color:#e6efff;text-align:center}
+.airfryer-cta--light{background:#fff;color:var(--air-blue)!important;box-shadow:0 10px 24px #00255528}
+.airfryer-cta--light:hover:not([aria-disabled=true]){background:#edf4ff;color:var(--air-blue-dark)!important}
+.airfryer-offer .airfryer-redirect-note,.airfryer-offer .airfryer-checkout-status{color:#e4efff}
+.airfryer-faq{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:56px;max-width:1080px;margin:0 auto;padding:0 24px 90px}
+.airfryer-faq__items{border-top:1px solid var(--air-line)}
+.airfryer-faq details{border-bottom:1px solid var(--air-line)}
+.airfryer-faq summary{position:relative;padding:17px 35px 17px 0;cursor:pointer;font-weight:750;list-style:none}
+.airfryer-faq summary::-webkit-details-marker{display:none}
+.airfryer-faq summary:after{position:absolute;right:3px;content:"+";color:var(--air-blue);font-size:1.3rem}
+.airfryer-faq details[open] summary:after{content:"−"}
+.airfryer-faq details p{margin:0;padding:0 24px 17px 0;color:var(--air-muted);font-size:.9rem}
+.airfryer-footer{margin-top:0}.airfryer-footer .store-footer__inner{width:min(1080px,calc(100% - 40px))}
+@media(max-width:760px){
+ .airfryer-header{min-height:60px;padding-inline:16px;gap:12px}.airfryer-header__link{display:none}.airfryer-header__button{margin-left:auto;padding:9px 13px;font-size:.78rem}
+ .airfryer-hero{grid-template-columns:1fr;gap:20px;min-height:auto;padding:43px 20px 34px}.airfryer-hero h1{font-size:clamp(3.35rem,15vw,5.3rem)}.airfryer-hero__lead{margin-block:15px}
+ .airfryer-hero__visual{padding:18px 12px 5px}.airfryer-book{width:min(72vw,285px);min-height:355px;padding:21px}.airfryer-book h2{font-size:2.75rem}.airfryer-book__plate{width:134px;height:72px}
+ .airfryer-value-strip{justify-content:flex-start;gap:10px 18px;padding:14px 20px}.airfryer-value-strip>div{font-size:.75rem}
+ .airfryer-section{padding:56px 20px 22px}.airfryer-intro__text{margin-top:14px;font-size:.98rem}.airfryer-feature-grid{grid-template-columns:1fr;gap:9px;padding:14px 20px 54px}.airfryer-feature-card{min-height:180px;padding:18px}
+ .airfryer-how{grid-template-columns:1fr;gap:28px;padding:50px 20px 56px}.airfryer-how__heading{position:static}.airfryer-how li{grid-template-columns:45px 1fr;gap:11px}.airfryer-how li>span{font-size:3rem}
+ .airfryer-offer{grid-template-columns:1fr;gap:20px;margin:0 14px 58px;padding:23px 18px}.airfryer-offer__price{justify-items:start;padding:16px}.airfryer-offer__price small{text-align:left}
+ .airfryer-faq{grid-template-columns:1fr;gap:22px;padding:0 20px 58px}.airfryer-footer .store-footer__inner{width:min(100% - 32px,1080px)}
+}
+@media(prefers-reduced-motion:reduce){.airfryer-page *,.airfryer-page *:before,.airfryer-page *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}

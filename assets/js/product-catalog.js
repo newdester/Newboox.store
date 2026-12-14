@@ -82,6 +82,21 @@ export const AQUABLAST_KIT = {
 
 export const AQUABLAST_PRODUCTS = [...AQUABLAST_VARIANTS, AQUABLAST_KIT];
 
+export const AIRFRYER_PRODUCT = {
+  id: 'airfryer-cookbook-usd',
+  title: 'Air Fryer Cookbook · Digital Edition',
+  image: '/assets/images/trust/newboox-logo-blue.png',
+  url: '/airfryer',
+  price: 6.95,
+  maxInstallments: 1,
+  available: true,
+  units: 1,
+  currency: 'USD',
+  digital: true,
+  caktoOfferKey: 'AIRFRYER_USD',
+  caktoOfferId: ''
+};
+
 export const STORE_PRODUCTS = [
   ...WASHER_VARIANTS.map(product => ({ ...product, url: '/', image: WASHER_IMAGE })),
   GAME_PRODUCT,

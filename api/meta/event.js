@@ -16,7 +16,7 @@ const isLocalOrigin = origin => process.env.VERCEL_ENV !== 'production'
 const allowedPaths = {
   ViewContent: offerPaths,
   AddToCart: offerPaths,
-  InitiateCheckout: ['/checkout'],
+  InitiateCheckout: ['/checkout', '/airfryer'],
   AddPaymentInfo: ['/checkout']
 };
 

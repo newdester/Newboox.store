@@ -202,6 +202,8 @@ http.createServer(async (req, res) => {
     '/': '/index.html',
     '/calcule': '/calcule/index.html',
     '/calcule/': '/calcule/index.html',
+    '/airfryer': '/airfryer/index.html',
+    '/airfryer/': '/airfryer/index.html',
     '/game': '/game/index.html',
     '/game/': '/game/index.html',
     '/lampada': '/lampada/index.html',
