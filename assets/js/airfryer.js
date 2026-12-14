@@ -1,4 +1,4 @@
-import { AIRFRYER_PRODUCT } from './product-catalog.js?v=airfryer-1';
+import { AIRFRYER_PRODUCT } from './product-catalog.js?v=airfryer-2';
 
 const checkoutLinks = [...document.querySelectorAll('[data-airfryer-checkout]')];
 const statusNodes = [...document.querySelectorAll('[data-airfryer-status]')];

@@ -85,16 +85,16 @@ export const AQUABLAST_PRODUCTS = [...AQUABLAST_VARIANTS, AQUABLAST_KIT];
 export const AIRFRYER_PRODUCT = {
   id: 'airfryer-cookbook-usd',
   title: 'Air Fryer Cookbook: Quick & Healthy Recipes',
-  image: 'https://d12s0w5yz53yoq.cloudfront.net/cookbook-rec-sec-right-book-bg3.webp',
+  image: '/assets/images/airfryer/cookbook-rec-sec-right-book-bg3.webp',
   url: '/airfryer',
-  price: 6.95,
+  price: 9.95,
   maxInstallments: 1,
   available: true,
   units: 1,
   currency: 'USD',
   digital: true,
   caktoOfferKey: 'AIRFRYER_USD',
-  caktoOfferId: ''
+  caktoOfferId: 'ypg9xmq_1279594'
 };
 
 export const STORE_PRODUCTS = [
