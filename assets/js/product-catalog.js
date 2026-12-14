@@ -84,8 +84,8 @@ export const AQUABLAST_PRODUCTS = [...AQUABLAST_VARIANTS, AQUABLAST_KIT];
 
 export const AIRFRYER_PRODUCT = {
   id: 'airfryer-cookbook-usd',
-  title: 'Air Fryer Cookbook · Digital Edition',
-  image: '/assets/images/trust/newboox-logo-blue.png',
+  title: 'Air Fryer Cookbook: Quick & Healthy Recipes',
+  image: 'https://d12s0w5yz53yoq.cloudfront.net/cookbook-rec-sec-right-book-bg3.webp',
   url: '/airfryer',
   price: 6.95,
   maxInstallments: 1,
