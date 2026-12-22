@@ -1,0 +1,82 @@
+/* Phone-specific spacing and touch sizing; desktop composition stays intact. */
+@media(max-width:760px){
+  main,main>section,.showcase-panel,.showcase-description,.device-project,.desk-layout,.contact-guide{min-width:0}
+  .section-pad{scroll-margin-top:16px}
+  .showcase-description p,.desk-invite>p,.map-intro>p,.faq .section-heading>p{font-size:16px;line-height:1.65}
+  .showcase-tabs button{min-height:48px;font-size:12px;padding:12px 8px;line-height:1.35}
+  .showcase-description .text-link{min-height:44px;display:inline-flex;align-items:center}
+  .device-project .device-visit{min-height:48px;display:flex;align-items:center;justify-content:center;width:fit-content;font-size:14px;margin:4px auto 22px;padding:13px 24px}
+  .device-caption{gap:12px;flex-wrap:wrap;line-height:1.6}
+  .desk-invite{gap:24px}
+  .desk-invite>p{font-size:16px;line-height:1.65}
+  .prose-note{line-height:1.45}
+  .prose-note>span{font-size:12px}
+  .prose-note small{font-size:12px;line-height:1.5}
+  .desk-surface .desk-piece-label{font-size:10px;line-height:1.5;letter-spacing:.02em}
+  .desk-surface .desk-piece>b{font-size:16px;line-height:1.2;max-width:100%;padding-right:8px}
+  .desk-insight p{font-size:16px;line-height:1.7}
+  .desk-insight-footer{flex-wrap:wrap}
+  .desk-insight-footer a{min-height:44px;display:inline-flex;align-items:center;font-size:13px}
+  .desk-insight-footer>span,.desk-bottom{font-size:11px;line-height:1.7}
+  .map-controls button{min-height:46px;font-size:13px;padding:11px 14px}
+  .map-view-label{font-size:11px;line-height:1.6}
+  .map-selection span{font-size:14px;line-height:1.6}
+  .map-disclaimer{font-size:12px;line-height:1.7}
+  .faq summary{min-height:60px;font-size:16px;line-height:1.5;gap:18px}
+  .contact-guide .option-copy strong{font-size:14px;line-height:1.4}
+  .contact-guide .option-copy small{font-size:12px;line-height:1.5}
+  .contact-guide .contact-options button{min-height:146px}
+  .contact-message textarea{font-size:16px;line-height:1.65;min-height:168px;max-width:100%}
+  .contact-guide label{font-size:16px;line-height:1.5}
+  .contact-guide label>span{font-size:12px}
+  .conversation-starters{display:flex;flex-wrap:wrap;gap:8px}
+  .conversation-starters>span{flex-basis:100%;font-size:12px;line-height:1.6}
+  .conversation-starters button{min-height:44px;font-size:12px;line-height:1.5;padding:10px 13px;white-space:normal;text-align:left}
+  .contact-guide-note,.contact-form-actions>p{font-size:13px;line-height:1.65}
+  .contact-form-actions>p a{display:inline-flex;align-items:center;min-height:44px}
+  .contact-form-actions>.button{font-size:14px;min-height:52px;white-space:normal;gap:12px}
+  .footer-top nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+  .footer .social-link{width:46px;height:46px;flex:0 0 46px}
+  .privacy-header>a:last-child,.privacy-index>a{min-height:44px;display:flex;align-items:center;font-size:14px}
+  .privacy-copy p,.privacy-intro>p{font-size:16px;line-height:1.75}
+  .privacy-intro h1{font-size:clamp(34px,10vw,42px);overflow-wrap:break-word}
+  .privacy-date,.privacy-copy>section>span,.privacy-footer{font-size:12px;line-height:1.7}
+}
+@media(max-width:420px){
+  .pro-intro h1{font-size:clamp(32px,9.5vw,39px);line-height:1.06}
+  .pro-intro>p{font-size:16px;line-height:1.65}
+  .pro-primary{font-size:14px;min-height:50px;padding:14px 17px}
+  .pro-caption>span{font-size:9px;line-height:1.5}
+  .pro-caption>p{font-size:15px}
+  .showcase-tabs button{font-size:11px;padding-inline:6px}
+  .desk-invite{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+  .desk-invite>p{max-width:none}
+  .desk-invite .prose-note{align-self:stretch;flex:0 0 auto;width:100%;max-width:none;transform:rotate(-1deg);padding:22px}
+  .desk-invite .prose-note>b{font-size:25px;line-height:1.12;max-width:240px}
+  .desk-surface .desk-piece{padding:14px 11px;min-height:195px}
+  .desk-surface .desk-piece-label{font-size:9px}
+  .desk-insight{padding:24px 21px}
+  .desk-insight h3{font-size:30px;line-height:1.08}
+  .contact-guide{padding:25px 17px}
+  .contact-options{grid-template-columns:minmax(0,1fr);gap:10px}
+  .contact-guide .contact-options button{flex-direction:row;align-items:center;min-height:90px;padding:16px 13px;gap:12px}
+  .contact-guide .contact-options .option-symbol{width:34px;height:34px;flex:0 0 34px}
+  .contact-guide .contact-options .option-check{position:relative;inset:auto;flex:0 0 18px;width:18px;height:18px}
+  .contact-guide .option-copy{padding:0}
+  .contact-guide-heading>span{font-size:24px;line-height:1.15}
+  .footer-links{gap:12px;flex-wrap:wrap}
+  .footer-message>p{font-size:clamp(22px,6.4vw,27px);line-height:1.12}
+  .privacy-index{grid-template-columns:1fr}
+  .privacy-index>span{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Remove the decorative offset outline around the contact section on every screen. */
+.contact::before{content:none;display:none}
+
+/* Keep the portrait flush with the hero edge; contain previously left an empty stripe. */
+.pro-portrait{right:-1px;width:min(62%,850px);max-width:none}
+.pro-portrait>img{width:100%;height:100%;object-fit:cover;object-position:center top}
+@media(max-width:1100px) and (min-width:801px){.pro-portrait{width:62%;right:-1px}}
+@media(max-width:800px){.pro-portrait{width:78%;right:-1px}}
+@media(max-width:550px){.pro-portrait{width:86%;right:-1px}.pro-portrait>img{object-position:center top}}

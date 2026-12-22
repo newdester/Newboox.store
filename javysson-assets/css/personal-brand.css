@@ -1,0 +1,9 @@
+/* The supplied signature is preserved; the SVG only trims its empty margins. */
+.pro-hero .hero-brand{width:240px;height:100px;top:0}
+.pro-hero .hero-brand img{width:238px;height:62px;object-fit:contain;filter:brightness(0) saturate(100%) invert(21%) sepia(24%) saturate(1316%) hue-rotate(164deg) brightness(91%) contrast(95%)}
+.footer-top img{width:290px;height:auto;filter:brightness(0) invert(94%) sepia(17%) saturate(428%) hue-rotate(328deg) brightness(105%) contrast(101%)}
+.privacy-header img{width:235px;height:auto}
+.pro-caption>span{font-size:8px;letter-spacing:.09em}
+@media(max-width:700px){.pro-hero .hero-brand{width:182px;height:88px}.pro-hero .hero-brand img{width:180px;height:50px}.footer-top img{width:235px}.privacy-header img{width:180px}.pro-caption>span{font-size:7px;line-height:1.5;display:block;max-width:140px}}
+.footer-top{grid-template-columns:290px minmax(0,1fr) auto}@media(max-width:1000px){.footer-top{grid-template-columns:230px minmax(0,1fr) auto}}@media(max-width:700px){.footer-top{grid-template-columns:1fr;gap:26px}.footer-top>a{width:235px;max-width:100%}.footer-links{grid-column:1}.footer-top img{width:235px}}
+.pro-backdrop{font-size:clamp(64px,10.4vw,160px)}@media(max-width:550px){.pro-backdrop{font-size:10.3vw}}

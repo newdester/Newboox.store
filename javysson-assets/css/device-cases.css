@@ -1,0 +1,23 @@
+/* Product previews in two real viewport proportions, inside CSS device frames. */
+.device-project.project-window{overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;min-width:0;transform:none}
+.device-scene{display:block;position:relative;isolation:isolate;aspect-ratio:1.28;overflow:visible;border-radius:0;background:transparent;border:0;perspective:1400px;text-decoration:none;color:#0d3296}
+.device-halo{position:absolute;width:70%;aspect-ratio:1;border:1px solid #fff7;border-radius:50%;left:4%;top:0;box-shadow:0 0 0 36px #ffffff12,0 0 0 72px #ffffff0a}
+.mock-mac{position:absolute;width:83%;left:4%;top:16%;transform:rotate(-7deg);transition:transform .65s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(7px 24px 15px #0c2d8830)}
+.mac-lid{position:relative;padding:1.6% 1.6% 2.5%;border-radius:13px 13px 6px 6px;background:linear-gradient(135deg,#1245d2,#0b297b 24%,#31383f 85%,#3566ed);box-shadow:inset 0 0 0 1px #517bf0,inset 0 0 0 3px #30373e}
+.device-display{position:relative;overflow:hidden;background:#fff;--device-scale:.3;pointer-events:none}
+.mac-display{aspect-ratio:1.6;border-radius:6px 6px 2px 2px}
+.device-display iframe{position:absolute!important;left:0;top:0;border:0!important;max-width:none!important;width:1440px!important;height:900px!important;transform:scale(var(--device-scale))!important;transform-origin:0 0!important;pointer-events:none}
+.mac-camera{position:absolute;top:1.9%;left:45%;width:10%;height:3.4%;background:#161c23;border-radius:0 0 5px 5px}
+.mac-camera:after{content:'';position:absolute;width:3px;height:3px;background:#0e35a0;border-radius:50%;top:2px;left:50%}
+.mac-base{position:relative;height:13px;width:112%;margin-left:-6%;background:linear-gradient(#8fa9f0,#1243c9 65%,#0e349f);border-radius:1px 1px 45% 45% / 1px 1px 85% 85%;box-shadow:inset 0 1px #e1e5e9}
+.mac-base i{position:absolute;left:42%;width:16%;top:0;height:4px;background:#144be3;border-radius:0 0 6px 6px}
+.mock-phone{position:absolute;right:6%;top:31%;width:23%;padding:5px;border-radius:24px;background:linear-gradient(135deg,#c5cdd3,#0c2d89 13%,#0b287a 80%,#3364ed);box-shadow:inset 0 0 0 1px #8ca6ef,7px 17px 24px #0c2e8c40;transform:rotate(9deg);transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.phone-display{aspect-ratio:390/844;border-radius:19px}.phone-display iframe{width:390px!important;height:844px!important}
+.phone-island{position:absolute;width:29%;height:3%;left:35.5%;top:3%;border-radius:12px;background:#0b297b}
+.phone-home{position:absolute;bottom:3%;left:34%;width:32%;height:3px;background:#0b2b8388;border-radius:4px}
+.device-project .device-visit{position:static;display:table;margin:0 auto 24px;font-size:13px;font-weight:600;padding:14px 24px;border-radius:40px;background:#f2f6fa;color:#0d3296;text-decoration:none;border:1px solid #f2f6fa;transition:background .25s,transform .25s}.device-project .device-visit:hover{background:#fff;transform:translateY(-2px)}.device-project .device-visit:focus-visible{outline:3px solid #fff;outline-offset:5px}.device-halo{display:none}
+.device-caption{display:flex;justify-content:space-between;gap:16px;margin:18px 3px 0;font-size:13px;color:#0e349d}.device-caption span:last-child{font-size:10px;letter-spacing:.12em;align-self:center;opacity:.7}
+.device-scene:hover .mock-mac{transform:translateY(-6px) rotate(-4deg)}.device-scene:hover .mock-phone{transform:translateY(-10px) rotate(5deg)}.device-scene:hover .device-visit{background:#fff}.device-scene:focus-visible{outline:3px solid #103bb3;outline-offset:5px}
+@media(max-width:700px){.device-scene{border-radius:22px;aspect-ratio:1.15}.mock-mac{top:20%}.mock-phone{top:32%;width:25%;right:5%;padding:4px;border-radius:19px}.phone-display{border-radius:15px}.mac-lid{border-radius:9px 9px 4px 4px}.mac-base{height:9px}.device-visit{font-size:11px;padding:10px 14px}.device-caption{font-size:11px;margin-top:14px}.device-caption span:last-child{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mock-mac,.mock-phone,.device-visit{transition:none}.device-scene:hover .mock-mac{transform:rotate(-7deg)}.device-scene:hover .mock-phone{transform:rotate(9deg)}}
+.device-project .device-caption{color:#e4e9f9}.device-project .device-caption span:last-child{opacity:.78}

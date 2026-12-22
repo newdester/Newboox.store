@@ -1,0 +1,1 @@
+document.getElementById('hero-project-cta').addEventListener('click',()=>{selectInterest('ideia');welcomeToChair()});
